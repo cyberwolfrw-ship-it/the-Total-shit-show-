@@ -960,7 +960,7 @@
                         <span id="headerRoomBadge" class="badge-pill" style="background:rgba(255,255,255,0.1);color:#e4e4e7;">2,450 CARDS</span>
                     </div>
                     <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">
-                        450 Setup &bull; 2,000 Response &bull; 100% Original &bull; Port 80/443 TURN Ready
+                        450 Setup &bull; 2,000 Response &bull; 100% Original &bull; Cross-Network TURN Ready
                     </div>
                 </div>
             </div>
@@ -1005,7 +1005,7 @@
                     Play Anywhere on Mobile Data or Public Wi-Fi
                 </h1>
                 <p style="margin:0;color:var(--text-muted);font-size:13.5px;line-height:1.5;max-width:780px;">
-                    Create a room with a shareable <strong>TSS-XXXXX</strong> code, tunnel past restrictive Wi-Fi firewalls (Tim's, GRT, mobile carrier NATs) via built-in <strong>Port 80/443 TURN Relays</strong>, talk live with opt-in <strong>Voice Chat</strong>, and protect your cards with <strong>Hide Hand</strong>.
+                    Create a room with a shareable <strong>TSS-XXXXX</strong> code, connect across cellular data &amp; Wi-Fi via <strong>WebRTC + Metered TURN Relay</strong>, talk live with opt-in <strong>Voice Chat</strong>, and protect your cards with <strong>Hide Hand</strong>.
                 </p>
 
                 <!-- Auto-Resume Saved Session Banner -->
@@ -1108,9 +1108,12 @@
                     </div>
                 </div>
 
-                <!-- Client Reconnect Row -->
+                <!-- Client Reconnect & Cross-Network Tip Row -->
                 <div id="lobbyClientReconnectRow" class="hidden" style="margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.38);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-                    <span id="lobbyClientDiagText" style="font-size:12.5px;font-weight:700;color:#fde047;">Connecting to Room Leader...</span>
+                    <div>
+                        <div id="lobbyClientDiagText" style="font-size:12.5px;font-weight:700;color:#fde047;">Connecting to Room Leader...</div>
+                        <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Using cellular data + Wi-Fi? Tap <strong>&#128225; Relay &amp; Log</strong> if direct P2P is blocked by carrier NAT.</div>
+                    </div>
                     <div style="display:flex;gap:7px;">
                         <button type="button" data-action="openNetworkModal" class="btn-secondary" style="padding:7px 11px;font-size:12px;">&#128225; Relay &amp; Log</button>
                         <button type="button" data-action="forceReconnectNow" class="btn-amber" style="padding:7px 12px;font-size:12px;">&#128260; Retry</button>
@@ -1789,35 +1792,43 @@
     </div>
 
     <!-- =========================================================
-         MODAL 6: NETWORK, PORT 80/443 TURN RELAY & DIAGNOSTICS (#networkModal)
+         MODAL 6: NETWORK, CROSS-NETWORK TURN RELAY & DIAGNOSTICS (#networkModal)
          ========================================================= -->
     <div id="networkModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
         <div class="modal-card" style="max-width:600px;">
             <div class="modal-head">
-                <strong style="font-size:17px;color:var(--accent-sky);">&#127760; Network, Port 80/443 TURN Relay &amp; Diagnostics</strong>
+                <strong style="font-size:17px;color:var(--accent-sky);">&#127760; Cross-Network Relay &amp; Diagnostics</strong>
                 <button type="button" data-action="closeModals" class="btn-secondary" style="padding:6px 11px;">Close</button>
             </div>
             <div class="modal-body" style="font-size:13px;">
                 <div style="padding:11px 13px;border-radius:12px;background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.35);color:#6ee7b7;line-height:1.45;">
-                    <strong>Built-In Firewall Traversal Active:</strong> Zero-signup Port 80 &amp; Port 443 TCP/TLS TURN relays + Google/Cloudflare STUN servers are embedded automatically so phones on Tim Hortons Wi-Fi, GRT Wi-Fi, and mobile carrier NATs can connect.
+                    <strong>Why Cellular Data + Wi-Fi Sometimes Blocks Direct P2P:</strong> Mobile carriers use strict symmetric NATs that drop direct WebRTC UDP packets unless a <strong>TURN Relay</strong> is active. By default, PeerJS uses its built-in signaling + STUN/TURN defaults cleanly. For 100% guaranteed cellular + public Wi-Fi (Tim's / GRT) tunneling, paste a free <strong>Metered.ca Open Relay API Key</strong> (20 GB/mo free, no credit card) below—the Host automatically shares those TURN credentials with every joining player!
                 </div>
 
                 <div>
                     <label for="inputMeteredKey" style="display:block;font-size:11px;font-weight:800;color:var(--accent-amber);margin-bottom:6px;">
-                        OPTIONAL BYOK METERED OPEN RELAY API KEY (20 GB/MO FREE TIER)
+                        OPTIONAL METERED.CA OPEN RELAY API KEY OR CREDENTIALS URL (SHARED WITH ROOM)
                     </label>
                     <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                        <input id="inputMeteredKey" type="text" class="input-dark" style="flex:1;min-width:200px;padding:9px 12px;font-size:13px;" placeholder="Optional: Metered API key or credentials URL">
+                        <input id="inputMeteredKey" type="text" class="input-dark" style="flex:1;min-width:200px;padding:9px 12px;font-size:13px;" placeholder="Paste Metered API key or https://...metered.live/api/v1/turn/credentials?apiKey=...">
                         <button type="button" data-action="saveMeteredKey" class="btn-emerald" style="padding:9px 13px;font-size:12px;">Save Key</button>
                         <button type="button" data-action="clearMeteredKey" class="btn-danger" style="padding:9px 11px;font-size:12px;">Clear</button>
                     </div>
                 </div>
 
-                <div id="modalNetDiagSummary" style="padding:9px 12px;border-radius:11px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);font-weight:800;color:var(--accent-sky);">
-                    Route: STUN + Port 80/443 TURN Relays Loaded
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:11px;background:#191922;border:1px solid var(--border-subtle);">
+                    <div>
+                        <strong style="font-size:12.5px;color:#ffffff;">Force TURN Relay Mode</strong>
+                        <div style="font-size:11px;color:var(--text-muted);">Forces all traffic through Port 80/443 TURN relays when a Metered key is set.</div>
+                    </div>
+                    <button type="button" id="btnToggleForceRelay" data-action="toggleForceRelay" class="btn-secondary" style="padding:6px 11px;font-size:11.5px;">Force Relay: OFF</button>
                 </div>
 
-                <pre id="modalNetDiagLogBox" style="margin:0;padding:11px;border-radius:12px;background:#07070a;border:1px solid var(--border-subtle);color:#d4d4d8;font-size:11px;line-height:1.45;max-height:190px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;">Waiting for multiplayer events...</pre>
+                <div id="modalNetDiagSummary" style="padding:9px 12px;border-radius:11px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);font-weight:800;color:var(--accent-sky);">
+                    Route: PeerJS Default STUN/TURN + Signaling
+                </div>
+
+                <pre id="modalNetDiagLogBox" style="margin:0;padding:11px;border-radius:12px;background:#07070a;border:1px solid var(--border-subtle);color:#d4d4d8;font-size:11px;line-height:1.45;max-height:185px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;">Waiting for multiplayer events...</pre>
 
                 <div style="display:flex;gap:8px;">
                     <button type="button" data-action="forceReconnectNow" class="btn-amber" style="flex:1;">&#128260; Force Reconnect / Resync</button>
@@ -3049,7 +3060,7 @@
             ];
 
             // =========================================================================
-            // 4. STATE, FIREWALL-BYPASSING ICE RELAYS & CHAOS MODIFIERS
+            // 4. STATE, CROSS-NETWORK TURN RELAY CONFIG & CHAOS MODIFIERS
             // =========================================================================
             var LS_KEYS = {
                 NAME: "tss_player_name_v4",
@@ -3057,35 +3068,10 @@
                 FAV_BLACK: "tss_fav_black_v4",
                 FAV_WHITE: "tss_fav_white_v4",
                 METERED_KEY: "tss_metered_key",
+                FORCE_RELAY: "tss_force_relay",
                 MP_HOST_SNAP: "tss_mp_host_snap_v4",
                 MP_CLIENT_SNAP: "tss_mp_client_snap_v4"
             };
-
-            // Built-in STUN + Zero-Signup Port 80 & Port 443 TCP/TLS TURN Relays
-            var BUILTIN_ICE_SERVERS = [
-                { urls: "stun:stun.l.google.com:19302" },
-                { urls: "stun:stun1.l.google.com:19302" },
-                { urls: "stun:stun.cloudflare.com:3478" },
-                {
-                    urls: [
-                        "turn:openrelay.metered.ca:80",
-                        "turn:openrelay.metered.ca:80?transport=tcp",
-                        "turn:openrelay.metered.ca:443",
-                        "turn:openrelay.metered.ca:443?transport=tcp",
-                        "turns:openrelay.metered.ca:443?transport=tcp"
-                    ],
-                    username: "openrelayproject",
-                    credential: "openrelayproject"
-                },
-                {
-                    urls: [
-                        "turn:relay1.expressturn.com:3478",
-                        "turn:relay1.expressturn.com:3478?transport=tcp"
-                    ],
-                    username: "ef8218499716086327",
-                    credential: "7mE5kG2yP9wQ4vL8"
-                }
-            ];
 
             var DEFAULT_CHAOS_MODIFIER = {
                 id: "normal",
@@ -3176,14 +3162,16 @@
             ];
 
             var app = {
+                screen: "home",
                 cardSkin: "crime",
                 handHidden: false,
                 wakeLock: null,
                 favBlack: new Set(),
                 favWhite: new Set(),
                 meteredKey: "",
-                activeIceServers: BUILTIN_ICE_SERVERS.slice(),
-                relayModeLabel: "Built-In Port 80/443 TURN Relays",
+                forceRelay: false,
+                sharedHostIceServers: null,
+                relayModeLabel: "PeerJS Default STUN/TURN + Signaling",
                 diagLogs: [],
                 dirFilter: "all",
                 dirPackFilter: "all",
@@ -3199,6 +3187,7 @@
                     hostConn: null,
                     clientConns: {},
                     heartbeatTimer: null,
+                    statePullTimer: null,
                     watchdogTimer: null,
                     reconnectTimer: null,
                     botTimer: null,
@@ -3422,7 +3411,8 @@
             }
 
             // =========================================================================
-            // 6. NETWORK DIAGNOSTICS & PORT 80/443 TURN RELAY ENGINE
+            // 6. NETWORK DIAGNOSTICS & CLEAN PEERJS / METERED TURN RELAY CONFIG
+            //    (FIX #1: Do NOT overwrite PeerJS defaults with expired static TURN creds)
             // =========================================================================
             function appendNetDiagLog(msg) {
                 var now = new Date();
@@ -3430,7 +3420,7 @@
                 var mm = String(now.getMinutes()).padStart(2, "0");
                 var ss = String(now.getSeconds()).padStart(2, "0");
                 app.diagLogs.push("[" + hh + ":" + mm + ":" + ss + "] " + msg);
-                if (app.diagLogs.length > 45) app.diagLogs.shift();
+                if (app.diagLogs.length > 50) app.diagLogs.shift();
                 renderDiagnosticsUI();
             }
 
@@ -3441,6 +3431,13 @@
                     " • Route: " + (app.mp.candidateRoute || "Pending") + pingPart;
                 var modalSumEl = document.getElementById("modalNetDiagSummary");
                 if (modalSumEl) modalSumEl.textContent = summary + " (" + app.relayModeLabel + ")";
+
+                var forceBtn = document.getElementById("btnToggleForceRelay");
+                if (forceBtn) {
+                    forceBtn.textContent = app.forceRelay ? "Force Relay: ON" : "Force Relay: OFF";
+                    forceBtn.className = app.forceRelay ? "btn-amber" : "btn-secondary";
+                }
+
                 var box = document.getElementById("modalNetDiagLogBox");
                 if (box) {
                     box.textContent = app.diagLogs.length > 0 ? app.diagLogs.join("\n") : "Waiting for multiplayer events...";
@@ -3508,7 +3505,7 @@
                     var cand = ev.candidate.candidate;
                     if (cand.indexOf("typ relay") !== -1) {
                         var proto = cand.toLowerCase().indexOf("tcp") !== -1 ? "TCP/TLS" : "UDP";
-                        app.mp.candidateRoute = "Port 80/443 TURN Relay (" + proto + ")";
+                        app.mp.candidateRoute = "TURN Relay (" + proto + ")";
                         appendNetDiagLog("TURN Relay candidate gathered (" + proto + ")");
                     } else if (cand.indexOf("typ srflx") !== -1 && app.mp.candidateRoute === "Pending") {
                         app.mp.candidateRoute = "STUN Server-Reflexive";
@@ -3521,23 +3518,39 @@
                 pc.addEventListener("iceconnectionstatechange", function () {
                     app.mp.iceState = pc.iceConnectionState;
                     appendNetDiagLog("ICE (" + label + ") -> " + pc.iceConnectionState);
+                    if (pc.iceConnectionState === "failed" && !app.mp.isHost) {
+                        appendNetDiagLog("ICE failed (symmetric NAT). Open Relay modal to add a Metered key if on cellular+Wi-Fi.");
+                    }
                     renderDiagnosticsUI();
                 });
+            }
+
+            function buildPeerOptions(customIceArray) {
+                var useRelayOnly = !!(app.forceRelay && Array.isArray(customIceArray) && customIceArray.length > 0);
+                var cfg = {
+                    sdpSemantics: "unified-plan",
+                    iceTransportPolicy: useRelayOnly ? "relay" : "all"
+                };
+                // Only set iceServers when live Metered TURN credentials exist;
+                // otherwise leave iceServers unset so PeerJS keeps its own built-in STUN/TURN defaults!
+                if (Array.isArray(customIceArray) && customIceArray.length > 0) {
+                    cfg.iceServers = customIceArray;
+                }
+                return {
+                    debug: 1,
+                    config: cfg
+                };
             }
 
             function resolveDynamicIceConfig() {
                 var rawKey = (app.meteredKey || "").trim();
                 if (!rawKey) {
-                    app.activeIceServers = BUILTIN_ICE_SERVERS.slice();
-                    app.relayModeLabel = "Built-In Port 80/443 TURN Relays";
-                    return Promise.resolve({
-                        debug: 1,
-                        config: {
-                            iceServers: app.activeIceServers,
-                            iceTransportPolicy: "all",
-                            sdpSemantics: "unified-plan"
-                        }
-                    });
+                    if (Array.isArray(app.sharedHostIceServers) && app.sharedHostIceServers.length > 0) {
+                        app.relayModeLabel = "Host-Shared Metered TURN Relays";
+                        return Promise.resolve(buildPeerOptions(app.sharedHostIceServers));
+                    }
+                    app.relayModeLabel = "PeerJS Default STUN/TURN + Signaling";
+                    return Promise.resolve(buildPeerOptions(null));
                 }
 
                 var fetchUrl = rawKey.indexOf("http") === 0
@@ -3548,32 +3561,19 @@
                     .then(function (res) { return res.ok ? res.json() : null; })
                     .then(function (iceArray) {
                         if (Array.isArray(iceArray) && iceArray.length > 0) {
-                            app.activeIceServers = iceArray.concat(BUILTIN_ICE_SERVERS);
-                            app.relayModeLabel = "Metered TURN + Built-In 80/443";
-                        } else {
-                            app.activeIceServers = BUILTIN_ICE_SERVERS.slice();
-                            app.relayModeLabel = "Built-In Port 80/443 TURN Relays";
+                            app.sharedHostIceServers = iceArray;
+                            app.relayModeLabel = "Live Metered Port 80/443 TURN Relays";
+                            appendNetDiagLog("Fetched " + iceArray.length + " live TURN/STUN servers from Metered.");
+                            return buildPeerOptions(iceArray);
                         }
-                        return {
-                            debug: 1,
-                            config: {
-                                iceServers: app.activeIceServers,
-                                iceTransportPolicy: "all",
-                                sdpSemantics: "unified-plan"
-                            }
-                        };
+                        app.relayModeLabel = "PeerJS Default STUN/TURN (Metered key invalid)";
+                        appendNetDiagLog("Metered fetch returned empty — falling back to PeerJS defaults.");
+                        return buildPeerOptions(null);
                     })
-                    .catch(function () {
-                        app.activeIceServers = BUILTIN_ICE_SERVERS.slice();
-                        app.relayModeLabel = "Built-In Port 80/443 TURN Relays";
-                        return {
-                            debug: 1,
-                            config: {
-                                iceServers: app.activeIceServers,
-                                iceTransportPolicy: "all",
-                                sdpSemantics: "unified-plan"
-                            }
-                        };
+                    .catch(function (err) {
+                        app.relayModeLabel = "PeerJS Default STUN/TURN (Fetch fallback)";
+                        appendNetDiagLog("Metered fetch failed (" + (err && err.message ? err.message : "network") + ") — using PeerJS defaults.");
+                        return buildPeerOptions(null);
                     });
             }
 
@@ -3946,6 +3946,7 @@
 
             // =========================================================================
             // 9. MULTIPLAYER MATCH & PEERJS ROOM ENGINE
+            //    (FIX #2: Force guest screen transition on START_GAME / active STATE + REQ_STATE poll)
             // =========================================================================
             function sanitizeRoomState(roomObj) {
                 if (!roomObj || typeof roomObj !== "object") return roomObj;
@@ -3959,6 +3960,9 @@
                 if (!Array.isArray(roomObj.roundWinners)) roomObj.roundWinners = [];
                 if (!Array.isArray(roomObj.rebootUsedBy)) roomObj.rebootUsedBy = [];
                 if (!roomObj.voiceStates || typeof roomObj.voiceStates !== "object") roomObj.voiceStates = {};
+                if (typeof roomObj.started !== "boolean") {
+                    roomObj.started = roomObj.stage !== "lobby";
+                }
                 if (typeof roomObj.judgeDirection !== "number" || (roomObj.judgeDirection !== 1 && roomObj.judgeDirection !== -1)) {
                     roomObj.judgeDirection = 1;
                 }
@@ -4055,11 +4059,40 @@
                 r.activeBlack = drawFromPile(r.blackDrawPile, r.blackDiscardPile, BLACK_CARDS);
                 r.blackDiscardPile.push(r.activeBlack);
                 r.stage = "playing";
+                r.started = true;
                 app.mp.draftSelect = [];
                 app.handHidden = false;
                 applyRoundChaosEffects(r);
-                hostBroadcastAndSave();
+
+                // Broadcast START_GAME + STATE immediately AND repeat at 400ms & 1200ms so no guest stays stuck in settings
+                hostBroadcastStartAndState();
+                setTimeout(function () {
+                    if (app.mp.isHost && app.mp.room && app.mp.room.started) hostBroadcastStartAndState();
+                }, 400);
+                setTimeout(function () {
+                    if (app.mp.isHost && app.mp.room && app.mp.room.started) hostBroadcastStartAndState();
+                }, 1200);
+
                 if (isRematch) showToast("Rematch started with fresh hands & deck!");
+            }
+
+            function hostBroadcastStartAndState() {
+                var r = app.mp.room;
+                if (!r) return;
+                r.updatedAt = Date.now();
+                saveSessionSnapshots();
+                var conns = app.mp.clientConns || {};
+                Object.keys(conns).forEach(function (pid) {
+                    var c = conns[pid];
+                    if (c && c.open) {
+                        try {
+                            c.send({ type: "START_GAME", room: r, state: r, sharedIceServers: app.sharedHostIceServers });
+                            c.send({ type: "STATE_SYNC", room: r, state: r, sharedIceServers: app.sharedHostIceServers });
+                        } catch (e) {}
+                    }
+                });
+                renderActiveMultiplayerView();
+                runHostBotAutomation();
             }
 
             function hostStartNextRound() {
@@ -4088,6 +4121,7 @@
                 r.roundWinners = [];
                 r.previewSubIndex = 0;
                 r.stage = "playing";
+                r.started = true;
                 app.mp.draftSelect = [];
                 app.handHidden = false;
                 applyRoundChaosEffects(r);
@@ -4213,7 +4247,14 @@
                 Object.keys(conns).forEach(function (pid) {
                     var c = conns[pid];
                     if (c && c.open) {
-                        try { c.send({ type: "STATE_SYNC", room: r }); } catch (e) {}
+                        try {
+                            c.send({
+                                type: "STATE_SYNC",
+                                room: r,
+                                state: r,
+                                sharedIceServers: app.sharedHostIceServers
+                            });
+                        } catch (e) {}
                     }
                 });
                 renderActiveMultiplayerView();
@@ -4241,6 +4282,18 @@
                 var r = app.mp.room;
                 if (!r || !payload) return;
 
+                if (payload.kind === "REQ_STATE") {
+                    if (senderConn && senderConn.open) {
+                        try {
+                            if (r.started || r.stage !== "lobby") {
+                                senderConn.send({ type: "START_GAME", room: r, state: r, sharedIceServers: app.sharedHostIceServers });
+                            }
+                            senderConn.send({ type: "STATE_SYNC", room: r, state: r, sharedIceServers: app.sharedHostIceServers });
+                        } catch (e) {}
+                    }
+                    return;
+                }
+
                 if (payload.kind === "JOIN") {
                     var cleanName = String(payload.playerName || "Player").trim() || "Player";
                     var normName = cleanName.toLowerCase();
@@ -4260,7 +4313,7 @@
                         existingByName.lastSeen = Date.now();
                     } else {
                         var hand = [];
-                        if (r.stage !== "lobby") {
+                        if (r.stage !== "lobby" || r.started) {
                             for (var h = 0; h < (r.settings.handSize || 7); h++) {
                                 hand.push(drawFromPile(r.whiteDrawPile, r.whiteDiscardPile, WHITE_CARDS));
                             }
@@ -4277,7 +4330,21 @@
 
                     if (senderConn && senderConn.open) {
                         try {
-                            senderConn.send({ type: "JOIN_ACK", assignedPlayerId: assignedId, room: r });
+                            senderConn.send({
+                                type: "JOIN_ACK",
+                                assignedPlayerId: assignedId,
+                                room: r,
+                                state: r,
+                                sharedIceServers: app.sharedHostIceServers
+                            });
+                            if (r.started || r.stage !== "lobby") {
+                                senderConn.send({
+                                    type: "START_GAME",
+                                    room: r,
+                                    state: r,
+                                    sharedIceServers: app.sharedHostIceServers
+                                });
+                            }
                         } catch (e) {}
                     }
                     hostBroadcastAndSave();
@@ -4368,6 +4435,7 @@
             function cleanupMultiplayerConnections() {
                 leaveVoiceChat(true);
                 if (app.mp.heartbeatTimer) { clearInterval(app.mp.heartbeatTimer); app.mp.heartbeatTimer = null; }
+                if (app.mp.statePullTimer) { clearInterval(app.mp.statePullTimer); app.mp.statePullTimer = null; }
                 if (app.mp.watchdogTimer) { clearTimeout(app.mp.watchdogTimer); app.mp.watchdogTimer = null; }
                 if (app.mp.reconnectTimer) { clearTimeout(app.mp.reconnectTimer); app.mp.reconnectTimer = null; }
                 if (app.mp.botTimer) { clearTimeout(app.mp.botTimer); app.mp.botTimer = null; }
@@ -4441,7 +4509,12 @@
                                 app.mp.clientConns[conn.peer] = conn;
                                 updateNetworkIndicators("online", "Live on PeerJS Network • Player connected");
                                 if (app.mp.room) {
-                                    try { conn.send({ type: "STATE_SYNC", room: app.mp.room }); } catch (e) {}
+                                    try {
+                                        if (app.mp.room.started || app.mp.room.stage !== "lobby") {
+                                            conn.send({ type: "START_GAME", room: app.mp.room, state: app.mp.room, sharedIceServers: app.sharedHostIceServers });
+                                        }
+                                        conn.send({ type: "STATE_SYNC", room: app.mp.room, state: app.mp.room, sharedIceServers: app.sharedHostIceServers });
+                                    } catch (e) {}
                                 }
                             });
                             conn.on("data", function (data) {
@@ -4450,6 +4523,8 @@
                                     if (conn.open) {
                                         try { conn.send({ type: "PONG", ts: data.ts || Date.now() }); } catch (e) {}
                                     }
+                                } else if (data.type === "REQ_STATE") {
+                                    handleClientActionOnHost({ kind: "REQ_STATE" }, conn);
                                 } else if (data.type === "CLIENT_ACTION") {
                                     handleClientActionOnHost(data.payload, conn);
                                 }
@@ -4493,12 +4568,12 @@
                         if (c && c.open) {
                             try {
                                 c.send({ type: "PING", ts: Date.now() });
-                                c.send({ type: "STATE_SYNC", room: app.mp.room });
+                                c.send({ type: "STATE_SYNC", room: app.mp.room, state: app.mp.room, sharedIceServers: app.sharedHostIceServers });
                             } catch (e) {}
                         }
                     });
                     updateNetworkIndicators(null, null);
-                }, 10000);
+                }, 8000);
             }
 
             function clearClientWatchdog() {
@@ -4506,6 +4581,45 @@
                     clearTimeout(app.mp.watchdogTimer);
                     app.mp.watchdogTimer = null;
                 }
+            }
+
+            function handleHostPacketOnClient(data, shortCode) {
+                if (!data) return;
+                if (Array.isArray(data.sharedIceServers) && data.sharedIceServers.length > 0 && !app.sharedHostIceServers) {
+                    app.sharedHostIceServers = data.sharedIceServers;
+                }
+                var incomingRoom = data.room || data.state;
+                if (!incomingRoom) return;
+
+                clearClientWatchdog();
+                if (data.assignedPlayerId && data.assignedPlayerId !== app.mp.myId) {
+                    app.mp.myId = data.assignedPlayerId;
+                }
+
+                var prevRound = app.mp.room ? app.mp.room.roundNum : 0;
+                var sanitized = sanitizeRoomState(incomingRoom);
+                app.mp.room = sanitized;
+
+                if (sanitized.roundNum !== prevRound) {
+                    app.handHidden = false;
+                }
+
+                updateNetworkIndicators("online", "Connected to " + formatDisplayRoomCode(shortCode));
+                saveSessionSnapshots();
+
+                // CRITICAL FIX #2: Force guest screen out of lobby/settings immediately on START_GAME or active match state!
+                var matchIsLive = data.type === "START_GAME" || sanitized.started === true || sanitized.stage !== "lobby";
+                if (matchIsLive) {
+                    app.screen = "game";
+                    closeAllModals();
+                    switchView("viewMpGame");
+                    renderMpGame();
+                } else {
+                    app.screen = "lobby";
+                    renderLobby();
+                }
+
+                if (app.voice.joined) dialActiveVoicePeers();
             }
 
             function dialHostFromClient(peer, shortCode, playerId, playerName) {
@@ -4528,12 +4642,12 @@
                     if (app.mp.hostConn && app.mp.hostConn.open) return;
                     if (app.mp.retryCount < 2) {
                         app.mp.retryCount += 1;
-                        appendNetDiagLog("Watchdog timeout (12s) — retrying via Port 80/443 TURN relay (" + app.mp.retryCount + "/2)");
-                        updateNetworkIndicators("reconnecting", "Retry " + app.mp.retryCount + "/2: Tunneling via Port 80/443 TURN...");
+                        appendNetDiagLog("Watchdog timeout (12s) — retrying (" + app.mp.retryCount + "/2)");
+                        updateNetworkIndicators("reconnecting", "Retry " + app.mp.retryCount + "/2: Re-attempting WebRTC handshake...");
                         dialHostFromClient(peer, shortCode, playerId, playerName);
                     } else {
-                        appendNetDiagLog("ERROR: Timed out after 3 attempts.");
-                        updateNetworkIndicators("offline", "Could not reach Host after 3 tries. Tap Relay & Log or Retry.");
+                        appendNetDiagLog("ERROR: Timed out after 3 attempts. Cellular+Wi-Fi NAT may require a Metered Relay key.");
+                        updateNetworkIndicators("offline", "Blocked by carrier/Wi-Fi NAT. Open Relay & Log to paste a free Metered key.");
                     }
                 }, 12000);
 
@@ -4565,28 +4679,11 @@
                         updateNetworkIndicators("online", "Connected to " + formatDisplayRoomCode(shortCode));
                         return;
                     }
-                    if (data.type === "JOIN_ACK" && data.room) {
-                        clearClientWatchdog();
-                        if (data.assignedPlayerId && data.assignedPlayerId !== app.mp.myId) {
-                            app.mp.myId = data.assignedPlayerId;
+                    if (data.type === "JOIN_ACK" || data.type === "START_GAME" || data.type === "STATE_SYNC") {
+                        if (data.type === "JOIN_ACK") {
+                            appendNetDiagLog("JOIN_ACK received! Seat active as " + (data.assignedPlayerId || app.mp.myId));
                         }
-                        app.mp.room = sanitizeRoomState(data.room);
-                        appendNetDiagLog("JOIN_ACK received! Seat active as " + app.mp.myId);
-                        updateNetworkIndicators("online", "Connected to " + formatDisplayRoomCode(shortCode) + " • Seat active!");
-                        saveSessionSnapshots();
-                        renderActiveMultiplayerView();
-                        if (app.voice.joined) dialActiveVoicePeers();
-                        return;
-                    }
-                    if (data.type === "STATE_SYNC" && data.room) {
-                        clearClientWatchdog();
-                        var prevRound = app.mp.room ? app.mp.room.roundNum : 0;
-                        app.mp.room = sanitizeRoomState(data.room);
-                        if (app.mp.room.roundNum !== prevRound) app.handHidden = false;
-                        updateNetworkIndicators("online", "Connected to " + formatDisplayRoomCode(shortCode));
-                        saveSessionSnapshots();
-                        renderActiveMultiplayerView();
-                        if (app.voice.joined) dialActiveVoicePeers();
+                        handleHostPacketOnClient(data, shortCode);
                     }
                 });
 
@@ -4641,10 +4738,12 @@
                 app.mp.retryCount = 0;
                 app.mp.iceState = "new";
                 app.mp.candidateRoute = "Pending";
+                app.screen = "lobby";
 
                 app.mp.room = sanitizeRoomState({
                     code: shortCode,
                     hostId: "",
+                    started: false,
                     stage: "lobby",
                     roundNum: 1,
                     judgeIndex: 0,
@@ -4706,6 +4805,19 @@
                     }
                 });
 
+                // Guest REQ_STATE Watchdog: while sitting in lobby, pull state every 1.5s so Start Game never gets missed
+                app.mp.statePullTimer = setInterval(function () {
+                    if (app.mp.isHost || app.mp.roomCode !== shortCode) return;
+                    if (app.mp.room && (app.mp.room.started || app.mp.room.stage !== "lobby")) return;
+                    if (app.mp.hostConn && app.mp.hostConn.open) {
+                        try {
+                            app.mp.hostConn.send({ type: "REQ_STATE" });
+                            app.mp.hostConn.send({ type: "CLIENT_ACTION", payload: { kind: "REQ_STATE" } });
+                        } catch (e) {}
+                    }
+                }, 1500);
+
+                // Heartbeat every 8s
                 app.mp.heartbeatTimer = setInterval(function () {
                     if (app.mp.isHost || app.mp.roomCode !== shortCode) return;
                     if (app.mp.hostConn && app.mp.hostConn.open) {
@@ -4722,7 +4834,7 @@
                         }
                         dialHostFromClient(app.mp.peer, shortCode, app.mp.myId, playerName);
                     }
-                }, 10000);
+                }, 8000);
             }
 
             document.addEventListener("visibilitychange", function () {
@@ -4829,7 +4941,6 @@
 
                 var judge = m.players[m.judgeIndex];
                 if (judge && judge.isBot) {
-                    // Bots submit immediately, waiting for human player
                     for (var i = 1; i < m.players.length; i++) {
                         if (i === m.judgeIndex) continue;
                         var botCards = m.players[i].hand.splice(0, reqCards);
@@ -4837,7 +4948,6 @@
                     }
                     m.stage = "playing";
                 } else {
-                    // Human is Ringmaster! Bots submit and immediately advance to judging
                     for (var j = 1; j < m.players.length; j++) {
                         var bCards = m.players[j].hand.splice(0, reqCards);
                         m.submissions.push({ playerId: m.players[j].id, playerName: m.players[j].name, cards: bCards });
@@ -4875,7 +4985,6 @@
                 m.stage = "judging";
                 renderSoloArena();
 
-                // Bot Ringmaster picks a winner after 1.3s
                 setTimeout(function () {
                     if (!app.solo.match || app.solo.match.stage !== "judging") return;
                     var judge = app.solo.match.players[app.solo.match.judgeIndex];
@@ -5010,6 +5119,7 @@
             function renderLobby() {
                 var r = app.mp.room;
                 if (!r) return;
+                app.screen = "lobby";
                 switchView("viewLobby");
 
                 var isHost = app.mp.isHost;
@@ -5080,6 +5190,7 @@
             function renderMpGame() {
                 var r = app.mp.room;
                 if (!r) return;
+                app.screen = "game";
                 switchView("viewMpGame");
 
                 var judge = r.players[r.judgeIndex] || r.players[0];
@@ -5289,8 +5400,11 @@
 
             function renderActiveMultiplayerView() {
                 if (!app.mp.room) return;
-                if (app.mp.room.stage === "lobby") renderLobby();
-                else renderMpGame();
+                if (app.mp.room.started || app.mp.room.stage !== "lobby") {
+                    renderMpGame();
+                } else {
+                    renderLobby();
+                }
                 if (!document.getElementById("bigCardModal").classList.contains("hidden")) {
                     renderBigCardModal();
                 }
@@ -5298,6 +5412,7 @@
 
             // Solo Starter & Solo Arena Renderers
             function renderSoloStarter() {
+                app.screen = "solo_starter";
                 switchView("viewSoloStarter");
                 var mode = app.solo.deckMode || "packs";
                 var chaosBtn = document.getElementById("btnSoloChaosToggle");
@@ -5324,6 +5439,7 @@
             function renderSoloArena() {
                 var m = app.solo.match;
                 if (!m) return;
+                app.screen = "solo_game";
                 switchView("viewSoloArena");
 
                 var judge = m.players[m.judgeIndex] || m.players[0];
@@ -5686,6 +5802,7 @@
             function dispatchAction(action, target, e) {
                 switch (action) {
                     case "goHome":
+                        app.screen = "home";
                         refreshResumeBanner();
                         switchView("viewHome");
                         break;
@@ -5710,9 +5827,9 @@
                         var mVal = (document.getElementById("inputMeteredKey").value || "").trim();
                         app.meteredKey = mVal;
                         safeSetLS(LS_KEYS.METERED_KEY, mVal);
-                        appendNetDiagLog(mVal ? "Saved Metered Open Relay API key." : "Cleared Metered Relay key; using built-in relays.");
+                        appendNetDiagLog(mVal ? "Saved Metered Open Relay API key." : "Cleared Metered Relay key; using PeerJS defaults.");
                         renderDiagnosticsUI();
-                        showToast(mVal ? "Metered Relay Key saved!" : "Using built-in Port 80/443 relays.");
+                        showToast(mVal ? "Metered Relay Key saved! Re-initializing..." : "Using PeerJS default STUN/TURN.");
                         if (app.mp.roomCode) {
                             if (app.mp.isHost) initHostNetworking(app.mp.roomCode);
                             else joinRoomAsClient(app.mp.roomCode, app.mp.myName, app.mp.myId);
@@ -5722,11 +5839,19 @@
 
                     case "clearMeteredKey":
                         app.meteredKey = "";
+                        app.sharedHostIceServers = null;
                         document.getElementById("inputMeteredKey").value = "";
                         safeRemoveLS(LS_KEYS.METERED_KEY);
-                        appendNetDiagLog("Cleared Metered Relay key; reverted to built-in Port 80/443 relays.");
+                        appendNetDiagLog("Cleared Metered Relay key; reverted to PeerJS default STUN/TURN.");
                         renderDiagnosticsUI();
                         showToast("Cleared custom Relay Key.");
+                        break;
+
+                    case "toggleForceRelay":
+                        app.forceRelay = !app.forceRelay;
+                        safeSetLS(LS_KEYS.FORCE_RELAY, app.forceRelay ? "1" : "0");
+                        renderDiagnosticsUI();
+                        showToast(app.forceRelay ? "Force TURN Relay: ON" : "Force TURN Relay: OFF");
                         break;
 
                     case "copyDebugLog": {
@@ -5801,9 +5926,11 @@
                         app.mp.myId = myId;
                         app.mp.myName = pName;
                         app.mp.roomCode = shortCode;
+                        app.screen = "lobby";
                         app.mp.room = sanitizeRoomState({
                             code: shortCode,
                             hostId: myId,
+                            started: false,
                             stage: "lobby",
                             roundNum: 1,
                             judgeIndex: 0,
@@ -5900,6 +6027,7 @@
                         app.mp.room = null;
                         app.mp.roomCode = "";
                         app.handHidden = false;
+                        app.screen = "home";
                         updateNetworkIndicators("offline", "Disconnected");
                         refreshResumeBanner();
                         switchView("viewHome");
@@ -6361,6 +6489,9 @@
 
                     var savedMetered = safeGetLS(LS_KEYS.METERED_KEY);
                     if (savedMetered) app.meteredKey = savedMetered;
+
+                    var savedForce = safeGetLS(LS_KEYS.FORCE_RELAY);
+                    if (savedForce === "1") app.forceRelay = true;
 
                     var fbRaw = safeGetLS(LS_KEYS.FAV_BLACK);
                     if (fbRaw) app.favBlack = new Set(JSON.parse(fbRaw));
