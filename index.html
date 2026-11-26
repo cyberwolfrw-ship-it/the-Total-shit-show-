@@ -4,7 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>THE SHIT SHOW — The Total Shit Show (UNHINGED EDITION • 2,450 Cards)</title>
-    <script defer src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <!-- Primary PeerJS CDN with automatic jsDelivr fallback if blocked by Wi-Fi/carrier filters -->
+    <script>
+        window.__peerJsReadyPromise = new Promise(function (resolve) {
+            window.__resolvePeerJsReady = resolve;
+        });
+        function __loadFallbackPeerJs() {
+            if (window.Peer) { window.__resolvePeerJsReady(true); return; }
+            var s = document.createElement("script");
+            s.src = "https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js";
+            s.async = true;
+            s.onload = function () { window.__resolvePeerJsReady(true); };
+            s.onerror = function () { window.__resolvePeerJsReady(false); };
+            document.head.appendChild(s);
+        }
+    </script>
+    <script async src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" onload="window.__resolvePeerJsReady(true)" onerror="__loadFallbackPeerJs()"></script>
     <style>
         :root {
             --bg-app: #09090b;
@@ -167,6 +182,57 @@
             gap: 7px;
         }
 
+        /* Live Network Status Pill */
+        .net-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #e4e4e7;
+        }
+
+        .net-pill .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #71717a;
+            flex-shrink: 0;
+        }
+
+        .net-pill.online {
+            background: rgba(52, 211, 153, 0.14);
+            border-color: rgba(52, 211, 153, 0.45);
+            color: #6ee7b7;
+        }
+        .net-pill.online .dot {
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .net-pill.reconnecting {
+            background: rgba(251, 191, 36, 0.16);
+            border-color: rgba(251, 191, 36, 0.5);
+            color: #fde047;
+        }
+        .net-pill.reconnecting .dot {
+            background: #fbbf24;
+            box-shadow: 0 0 8px #fbbf24;
+        }
+
+        .net-pill.offline {
+            background: rgba(244, 63, 94, 0.16);
+            border-color: rgba(244, 63, 94, 0.45);
+            color: #fda4af;
+        }
+        .net-pill.offline .dot {
+            background: #f43f5e;
+        }
+
         /* Buttons & Inputs */
         .btn-primary {
             background: #ffffff;
@@ -284,15 +350,14 @@
 
         .room-code-input {
             text-align: center;
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 900;
-            letter-spacing: 0.35em;
+            letter-spacing: 0.22em;
             text-transform: uppercase;
         }
 
         /* =========================================================================
            BASE CARD STRUCTURE + 20 LIVE SWITCHABLE CARD SKINS
-           (5 FANCY + 5 CLEAN RETAIL + 10 ULTRA-DETAILED COLLECTOR RESKINS)
            ========================================================================= */
         .setup-card {
             background-color: #141418;
@@ -1015,7 +1080,7 @@
                     Start a Room, Join Friends, or Play Solo Tabletop
                 </h1>
                 <p style="margin:0;color:var(--text-muted);font-size:14px;line-height:1.5;max-width:780px;">
-                    Create a live room with a 4-letter code so everyone plays on their own phone—with sequential looping <strong>Ringmaster</strong> rotation across players &amp; bots, opt-in <strong>Voice Chat</strong> for remote play, <strong>Hide Hand</strong> privacy shield, magnifying-glass swipe reader, and Special Chaos Rules.
+                    Create a live room with a shareable <strong>TSS-XXXXX</strong> code so everyone plays on their own phone—with STUN NAT traversal, 10s heartbeat keepalive, automatic seat reclaim, sequential looping <strong>Ringmaster</strong> rotation, opt-in <strong>Voice Chat</strong>, <strong>Hide Hand</strong> privacy shield, and Special Chaos Rules.
                 </p>
 
                 <!-- Auto-Resume Saved Session Banner -->
@@ -1035,7 +1100,7 @@
             <!-- Player Name Card -->
             <div class="panel-box">
                 <label for="inputPlayerName" style="display:block;font-size:11.5px;font-weight:900;color:var(--accent-amber);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">
-                    Your Player Name
+                    Your Player Name (Used to Reclaim Your Seat &amp; Hand if You Reconnect)
                 </label>
                 <input id="inputPlayerName" type="text" maxlength="20" class="input-dark" placeholder="Enter your name (e.g. Alex)">
             </div>
@@ -1047,7 +1112,7 @@
                         <span class="badge-pill" style="background:rgba(52,211,153,0.14);color:var(--accent-emerald);">ROOM LEADER (HOST)</span>
                         <h2 style="margin:10px 0 6px;font-size:20px;font-weight:900;">Start New Room</h2>
                         <p style="margin:0;color:var(--text-muted);font-size:13.5px;line-height:1.45;">
-                            Generates a 4-letter Room Code for your friends, lets you play <strong>The Total Shit Show</strong>, any <strong>THE SHIT SHOW Expansion Pack</strong>, or <strong>Custom Game Size</strong>, and add Bots.
+                            Generates a <strong>TSS-XXXXX</strong> Room Code &amp; 1-tap invite link for your friends, lets you play <strong>The Total Shit Show</strong>, any <strong>THE SHIT SHOW Expansion Pack</strong>, or <strong>Custom Game Size</strong>, and add Bots.
                         </p>
                     </div>
                     <button type="button" data-action="createRoom" class="btn-emerald" style="width:100%;">
@@ -1060,9 +1125,9 @@
                         <span class="badge-pill" style="background:rgba(251,191,36,0.14);color:var(--accent-amber);">JOIN GAME</span>
                         <h2 style="margin:10px 0 6px;font-size:20px;font-weight:900;">Join Existing Room</h2>
                         <p style="margin:0 0 12px;color:var(--text-muted);font-size:13.5px;line-height:1.45;">
-                            Enter the 4-letter Room Code shown on the Room Leader's screen to join the lobby, opt into Voice Chat if desired, and receive your private hand.
+                            Enter the 5-character Room Code (e.g. <strong>TSS-7K9M2</strong> or <strong>7K9M2</strong>) shown on the Room Leader's screen to join the lobby.
                         </p>
-                        <input id="inputJoinCode" type="text" maxlength="4" class="input-dark room-code-input" placeholder="ABCD">
+                        <input id="inputJoinCode" type="text" maxlength="12" class="input-dark room-code-input" placeholder="TSS-7K9M2">
                     </div>
                     <button type="button" data-action="joinRoom" class="btn-primary" style="width:100%;">
                         Join Room &rarr;
@@ -1091,24 +1156,45 @@
             <div class="panel-box" style="border-color:rgba(251,191,36,0.35);">
                 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
                     <div>
-                        <span id="lobbyRoleBadge" class="badge-pill" style="background:rgba(52,211,153,0.16);color:var(--accent-emerald);">
-                            &#9733; ROOM LEADER (HOST)
-                        </span>
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                            <span id="lobbyRoleBadge" class="badge-pill" style="background:rgba(52,211,153,0.16);color:var(--accent-emerald);">
+                                &#9733; ROOM LEADER (HOST)
+                            </span>
+                            <span id="lobbyNetPill" class="net-pill reconnecting">
+                                <span class="dot"></span>
+                                <span id="lobbyNetPillText">1/3 Signaling... &bull; 1 Peer</span>
+                            </span>
+                        </div>
                         <h2 style="margin:8px 0 4px;font-size:22px;font-weight:900;">Share Room Code with Players</h2>
                         <div id="lobbyNetStatus" style="font-size:13px;font-weight:700;color:var(--accent-amber);">
-                            &bull; Room Ready
+                            1/3 Connecting to signaling server...
                         </div>
                     </div>
 
-                    <div style="display:flex;align-items:center;gap:12px;background:#09090b;border:1.5px dashed rgba(251,191,36,0.55);border-radius:16px;padding:12px 18px;">
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#09090b;border:1.5px dashed rgba(251,191,36,0.55);border-radius:16px;padding:12px 16px;">
                         <div>
                             <div style="font-size:10px;font-weight:800;color:var(--text-muted);letter-spacing:0.1em;">ROOM CODE</div>
-                            <div id="lobbyRoomCodeDisplay" style="font-size:30px;font-weight:900;letter-spacing:0.24em;color:var(--accent-amber);">ABCD</div>
+                            <div id="lobbyRoomCodeDisplay" style="font-size:26px;font-weight:900;letter-spacing:0.14em;color:var(--accent-amber);">TSS-7K9M2</div>
                         </div>
-                        <button type="button" data-action="copyRoomCode" class="btn-primary" style="padding:9px 13px;font-size:12px;">
-                            Copy Code
-                        </button>
+                        <div style="display:flex;flex-direction:column;gap:6px;">
+                            <button type="button" data-action="copyRoomCode" class="btn-primary" style="padding:7px 12px;font-size:12px;">
+                                Copy Code
+                            </button>
+                            <button type="button" data-action="copyInviteLink" class="btn-secondary" style="padding:6px 12px;font-size:11.5px;border-color:rgba(56,189,248,0.45);color:var(--accent-sky);">
+                                Copy Join Link
+                            </button>
+                        </div>
                     </div>
+                </div>
+
+                <!-- Client Retry / Diagnostics Bar -->
+                <div id="lobbyClientReconnectRow" class="hidden" style="margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.38);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+                    <span id="lobbyClientDiagText" style="font-size:12.5px;font-weight:700;color:#fde047;">
+                        Connecting to Room Leader...
+                    </span>
+                    <button type="button" data-action="forceReconnectNow" class="btn-amber" style="padding:7px 12px;font-size:12px;">
+                        &#128260; Retry Connection
+                    </button>
                 </div>
             </div>
 
@@ -1291,16 +1377,21 @@
              VIEW 3: MULTIPLAYER ACTIVE GAME ARENA
              ========================================================= -->
         <section id="viewMpGame" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
-            <!-- Top Round, Scoreboard & Voice Chat Bar -->
+            <!-- Top Round, Network Pill, Scoreboard & Voice Chat Bar -->
             <div class="panel-box" style="padding:14px 16px;">
                 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
                     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
                         <span id="mpRoundBadge" class="badge-pill" style="background:#ffffff;color:#09090b;">ROUND 1</span>
                         <span id="mpTargetBadge" class="badge-pill" style="background:rgba(251,191,36,0.16);color:var(--accent-amber);">FIRST TO 7 PTS</span>
                         <span id="mpJudgeBadge" class="badge-pill" style="background:rgba(52,211,153,0.16);color:var(--accent-emerald);">RINGMASTER: ---</span>
+                        <span id="mpNetPill" class="net-pill online">
+                            <span class="dot"></span>
+                            <span id="mpNetPillText">Online &bull; 1 Peer</span>
+                        </span>
                     </div>
                     <div style="display:flex;align-items:center;gap:8px;">
                         <span id="mpDeckRemainBadge" style="font-size:11.5px;font-weight:700;color:var(--text-muted);">Draw: 450S / 2000R</span>
+                        <button type="button" data-action="forceReconnectNow" class="btn-secondary" style="padding:5px 9px;font-size:11px;" title="Force Reconnect / Resync">&#128260; Sync</button>
                         <button type="button" data-action="leaveRoom" class="btn-danger" style="padding:6px 10px;font-size:11.5px;">Exit</button>
                     </div>
                 </div>
@@ -1364,7 +1455,7 @@
                 </div>
 
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-size:11px;font-weight:900;color:var(--text-muted);letter-spacing:0.04em;">
-                    <span>THE SHIT SHOW &bull; THE TOTAL SHIT SHOW</span>
+                    <span id="mpBlackSubFooter">THE SHIT SHOW &bull; EDITION #01</span>
                     <span id="mpLivePreviewTag" style="color:var(--accent-amber);"></span>
                 </div>
             </div>
@@ -1719,7 +1810,7 @@
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;font-size:9.5px;font-weight:900;opacity:0.7;">
                             <span>THE SHIT SHOW</span>
-                            <span>EDITION #09</span>
+                            <span>EDITION #11</span>
                         </div>
                     </div>
 
@@ -1849,7 +1940,7 @@
             </div>
             <div class="modal-body" style="font-size:13.5px;">
                 <p style="margin:0;color:var(--text-muted);line-height:1.5;">
-                    Multiplayer rooms and Voice Chat work automatically over PeerJS with zero configuration, and every round is saved locally so you can click <strong>Resume Session</strong> if you reload. Optionally paste a free Firebase Realtime Database URL below for cloud backup:
+                    Multiplayer rooms and Voice Chat use STUN NAT traversal over PeerJS with automatic keepalive heartbeats, and every round is saved locally so you can click <strong>Resume Session</strong> if you reload. Optionally paste a free Firebase Realtime Database URL below for cloud backup:
                 </p>
                 <input id="inputFirebaseUrl" type="url" class="input-dark" placeholder="https://your-project-default-rtdb.firebaseio.com">
                 <div style="display:flex;gap:8px;">
@@ -3136,13 +3227,28 @@
             // 4. APPLICATION STATE & STORAGE KEYS
             // =========================================================================
             var LS_KEYS = {
-                NAME: "shitshow_player_name_v2",
-                SKIN: "shitshow_card_skin_v2",
-                FAV_BLACK: "shitshow_fav_black_v2",
-                FAV_WHITE: "shitshow_fav_white_v2",
-                FIREBASE_URL: "shitshow_firebase_url_v2",
-                MP_HOST_SNAP: "shitshow_mp_host_snap_v2",
-                MP_CLIENT_SNAP: "shitshow_mp_client_snap_v2"
+                NAME: "shitshow_player_name_v3",
+                SKIN: "shitshow_card_skin_v3",
+                FAV_BLACK: "shitshow_fav_black_v3",
+                FAV_WHITE: "shitshow_fav_white_v3",
+                FIREBASE_URL: "shitshow_firebase_url_v3",
+                MP_HOST_SNAP: "shitshow_mp_host_snap_v3",
+                MP_CLIENT_SNAP: "shitshow_mp_client_snap_v3"
+            };
+
+            // Explicit ICE servers (Google & Cloudflare STUN) for mobile data, NAT & restrictive Wi-Fi
+            var PEER_ICE_CONFIG = {
+                debug: 1,
+                config: {
+                    iceServers: [
+                        { urls: "stun:stun.l.google.com:19302" },
+                        { urls: "stun:stun1.l.google.com:19302" },
+                        { urls: "stun:stun2.l.google.com:19302" },
+                        { urls: "stun:stun3.l.google.com:19302" },
+                        { urls: "stun:stun.cloudflare.com:3478" }
+                    ],
+                    sdpSemantics: "unified-plan"
+                }
             };
 
             var DEFAULT_CHAOS_MODIFIER = {
@@ -3253,8 +3359,12 @@
                     clientConns: {},
                     cloudTimer: null,
                     heartbeatTimer: null,
+                    watchdogTimer: null,
                     reconnectTimer: null,
                     botTimer: null,
+                    handshakeStep: "Idle",
+                    netStatus: "offline",
+                    retryCount: 0,
                     room: null,
                     draftSelect: [],
                     bigCardContext: "mp",
@@ -3296,7 +3406,7 @@
             };
 
             // =========================================================================
-            // 5. UTILITY, CARD SKIN, SCREEN WAKE LOCK & VOICE CHAT HELPERS
+            // 5. UTILITY, ROOM CODE PARSER, CARD SKIN & VOICE CHAT HELPERS
             // =========================================================================
             function showToast(msg) {
                 var el = document.getElementById("toastBanner");
@@ -3306,7 +3416,7 @@
                 clearTimeout(el._timer);
                 el._timer = setTimeout(function () {
                     el.classList.add("hidden");
-                }, 3000);
+                }, 3200);
             }
 
             function escapeHTML(str) {
@@ -3315,6 +3425,86 @@
                     .replace(/</g, "&lt;")
                     .replace(/>/g, "&gt;")
                     .replace(/"/g, "&quot;");
+            }
+
+            function generateShortCode5() {
+                var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+                var out = "";
+                for (var i = 0; i < 5; i++) {
+                    out += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                return out;
+            }
+
+            function normalizeRoomCode(rawInput) {
+                var clean = String(rawInput || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+                if (clean.indexOf("TSS") === 0 && clean.length >= 7) {
+                    clean = clean.slice(3);
+                }
+                if (clean.length < 4 || clean.length > 6) return "";
+                return clean;
+            }
+
+            function formatDisplayRoomCode(shortCode) {
+                var c = normalizeRoomCode(shortCode) || String(shortCode || "").toUpperCase();
+                return "TSS-" + c;
+            }
+
+            function getHostPeerId(shortCode) {
+                return "tss-room-" + normalizeRoomCode(shortCode);
+            }
+
+            function randomPlayerId() {
+                return "p_" + Math.random().toString(36).substring(2, 10);
+            }
+
+            function updateNetworkIndicators(statusMode, statusDetail) {
+                if (statusMode) app.mp.netStatus = statusMode;
+                if (statusDetail) app.mp.handshakeStep = statusDetail;
+
+                var r = app.mp.room;
+                var humanPlayers = (r && Array.isArray(r.players))
+                    ? r.players.filter(function (p) { return !p.isBot; }).length
+                    : 1;
+                var openConns = Object.keys(app.mp.clientConns || {}).filter(function (k) {
+                    return app.mp.clientConns[k] && app.mp.clientConns[k].open;
+                }).length;
+                var peerCount = app.mp.isHost
+                    ? Math.max(humanPlayers, openConns + 1)
+                    : (app.mp.hostConn && app.mp.hostConn.open ? Math.max(2, humanPlayers) : 1);
+
+                var labelMode = app.mp.netStatus === "online"
+                    ? "Online"
+                    : (app.mp.netStatus === "reconnecting" ? "Reconnecting" : "Offline");
+                var pillSummary = labelMode + " • " + peerCount + (peerCount === 1 ? " Peer" : " Peers");
+
+                ["lobbyNetPill", "mpNetPill"].forEach(function (id) {
+                    var pill = document.getElementById(id);
+                    if (!pill) return;
+                    pill.className = "net-pill " + (app.mp.netStatus || "offline");
+                });
+                var lTxt = document.getElementById("lobbyNetPillText");
+                if (lTxt) lTxt.textContent = pillSummary;
+                var mTxt = document.getElementById("mpNetPillText");
+                if (mTxt) mTxt.textContent = pillSummary;
+
+                var lobbyStatusEl = document.getElementById("lobbyNetStatus");
+                if (lobbyStatusEl && app.mp.handshakeStep) {
+                    lobbyStatusEl.textContent = "• " + app.mp.handshakeStep;
+                    lobbyStatusEl.style.color = app.mp.netStatus === "online"
+                        ? "var(--accent-emerald)"
+                        : (app.mp.netStatus === "offline" ? "var(--accent-rose)" : "var(--accent-amber)");
+                }
+
+                var clientDiagRow = document.getElementById("lobbyClientReconnectRow");
+                var clientDiagTxt = document.getElementById("lobbyClientDiagText");
+                if (clientDiagRow) {
+                    var showClientDiag = !app.mp.isHost && app.mp.room && app.mp.room.stage === "lobby";
+                    clientDiagRow.classList.toggle("hidden", !showClientDiag);
+                    if (showClientDiag && clientDiagTxt) {
+                        clientDiagTxt.textContent = app.mp.handshakeStep || "Connecting...";
+                    }
+                }
             }
 
             function applyCardSkin(skinId) {
@@ -3364,19 +3554,6 @@
                 return copy;
             }
 
-            function randomRoomCode() {
-                var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ";
-                var code = "";
-                for (var i = 0; i < 4; i++) {
-                    code += chars.charAt(Math.floor(Math.random() * chars.length));
-                }
-                return code;
-            }
-
-            function randomPlayerId() {
-                return "p_" + Math.random().toString(36).substring(2, 10);
-            }
-
             // Screen Wake Lock & Face-Down Hand Card Backs
             function requestGameWakeLock() {
                 try {
@@ -3413,7 +3590,7 @@
             // Opt-In PeerJS WebRTC Voice Chat
             function getVoicePeerIdForPlayer(playerId) {
                 if (!app.mp.roomCode || !playerId) return "";
-                return "shitshow-voice-" + app.mp.roomCode + "-" + playerId;
+                return "tss-voice-" + app.mp.roomCode + "-" + playerId;
             }
 
             function broadcastVoiceState() {
@@ -3521,7 +3698,7 @@
                     if (vState && vState.vcActive && !app.voice.calls[pl.id]) {
                         try {
                             var targetPeerId = pl.id === r.hostId
-                                ? ("shitshow-room-" + r.code)
+                                ? getHostPeerId(r.code)
                                 : getVoicePeerIdForPlayer(pl.id);
                             var call = app.mp.peer.call(targetPeerId, app.voice.localStream, {
                                 metadata: { playerId: app.mp.myId }
@@ -4163,7 +4340,8 @@
             }
 
             // =========================================================================
-            // 8. NETWORKING (PEERJS WEBRTC + LOCALSTORAGE AUTO-RESUME + FIREBASE)
+            // 8. HARDENED PEERJS MULTIPLAYER ENGINE
+            //    (STUN ICE SERVERS, 12S WATCHDOG, 10S PING/PONG, SEAT RECLAIM & AUTO-SYNC)
             // =========================================================================
             function saveSessionSnapshots() {
                 try {
@@ -4229,32 +4407,64 @@
                     return;
                 }
                 if (app.mp.hostConn && app.mp.hostConn.open) {
-                    app.mp.hostConn.send({ type: "CLIENT_ACTION", payload: payload });
+                    try {
+                        app.mp.hostConn.send({ type: "CLIENT_ACTION", payload: payload });
+                    } catch (e) {
+                        showToast("Sending failed — retrying connection...");
+                        forceReconnectClient();
+                    }
                 } else if (app.firebaseUrl && app.mp.room) {
                     handleClientActionOnHost(payload);
                     pushRoomToFirebase(app.mp.room);
                 } else {
                     showToast("Reconnecting to Room Leader...");
+                    forceReconnectClient();
                 }
             }
 
-            function handleClientActionOnHost(payload) {
+            function handleClientActionOnHost(payload, senderConn) {
                 var r = app.mp.room;
                 if (!r || !payload) return;
 
                 if (payload.kind === "JOIN") {
-                    var existing = r.players.find(function (p) { return p.id === payload.playerId; });
-                    if (!existing) {
+                    var cleanName = String(payload.playerName || "Player").trim() || "Player";
+                    var normName = cleanName.toLowerCase();
+                    var assignedId = payload.playerId;
+
+                    // 1. Match by exact playerId first
+                    var existingById = r.players.find(function (p) { return p.id === payload.playerId; });
+                    // 2. Otherwise reclaim seat & hand by matching nickname (case-insensitive)
+                    var existingByName = !existingById
+                        ? r.players.find(function (p) { return !p.isBot && p.id !== r.hostId && String(p.name || "").trim().toLowerCase() === normName; })
+                        : null;
+
+                    if (existingById) {
+                        existingById.name = cleanName;
+                        existingById.lastSeen = Date.now();
+                    } else if (existingByName) {
+                        assignedId = existingByName.id;
+                        existingByName.name = cleanName;
+                        existingByName.lastSeen = Date.now();
+                    } else {
                         var hand = r.stage !== "lobby" ? drawRoomWhiteCards(r, r.settings.handSize || 7) : [];
                         r.players.push({
-                            id: payload.playerId,
-                            name: payload.playerName || "Player",
+                            id: assignedId,
+                            name: cleanName,
                             score: 0,
                             isBot: false,
-                            hand: hand
+                            hand: hand,
+                            lastSeen: Date.now()
                         });
-                    } else if (payload.playerName) {
-                        existing.name = payload.playerName;
+                    }
+
+                    if (senderConn && senderConn.open) {
+                        try {
+                            senderConn.send({
+                                type: "JOIN_ACK",
+                                assignedPlayerId: assignedId,
+                                room: r
+                            });
+                        } catch (e) {}
                     }
                     hostBroadcastAndSave();
                 } else if (payload.kind === "SUBMIT_CARDS" && r.stage === "playing") {
@@ -4328,6 +4538,9 @@
                 } else if (payload.kind === "HEARTBEAT") {
                     var hbPlayer = r.players.find(function (p) { return p.id === payload.playerId; });
                     if (hbPlayer) hbPlayer.lastSeen = Date.now();
+                    if (senderConn && senderConn.open) {
+                        try { senderConn.send({ type: "PONG", ts: Date.now() }); } catch (e) {}
+                    }
                 } else if (payload.kind === "JUDGE_PREVIEW" && r.stage === "judging") {
                     r.previewSubIndex = Number(payload.subIndex) || 0;
                     hostBroadcastAndSave();
@@ -4350,6 +4563,10 @@
                     clearInterval(app.mp.heartbeatTimer);
                     app.mp.heartbeatTimer = null;
                 }
+                if (app.mp.watchdogTimer) {
+                    clearTimeout(app.mp.watchdogTimer);
+                    app.mp.watchdogTimer = null;
+                }
                 if (app.mp.reconnectTimer) {
                     clearTimeout(app.mp.reconnectTimer);
                     app.mp.reconnectTimer = null;
@@ -4364,6 +4581,20 @@
                 }
                 app.mp.hostConn = null;
                 app.mp.clientConns = {};
+                app.mp.retryCount = 0;
+            }
+
+            function waitForPeerLibrary() {
+                if (typeof window.Peer !== "undefined") return Promise.resolve(true);
+                if (window.__peerJsReadyPromise) {
+                    return Promise.race([
+                        window.__peerJsReadyPromise,
+                        new Promise(function (resolve) {
+                            setTimeout(function () { resolve(typeof window.Peer !== "undefined"); }, 6000);
+                        })
+                    ]);
+                }
+                return Promise.resolve(false);
             }
 
             function bindPeerMediaCalls(peer) {
@@ -4379,59 +4610,76 @@
                 });
             }
 
-            function initHostNetworking(code) {
+            function initHostNetworking(shortCode) {
                 cleanupMultiplayerConnections();
-                var statusEl = document.getElementById("lobbyNetStatus");
-                if (statusEl) statusEl.textContent = "• Connecting to PeerJS Room Network...";
+                var hostPeerId = getHostPeerId(shortCode);
+                updateNetworkIndicators("reconnecting", "1/2 Connecting to signaling server...");
 
-                if (typeof window.Peer !== "undefined") {
+                waitForPeerLibrary().then(function (loaded) {
+                    if (!loaded || typeof window.Peer === "undefined") {
+                        updateNetworkIndicators("offline", "PeerJS CDN blocked by network — Local / Bots / Firebase mode active");
+                        return;
+                    }
+
                     try {
-                        var peer = new window.Peer("shitshow-room-" + code, { debug: 0 });
+                        var peer = new window.Peer(hostPeerId, PEER_ICE_CONFIG);
                         app.mp.peer = peer;
                         bindPeerMediaCalls(peer);
 
                         peer.on("open", function () {
-                            if (statusEl) {
-                                statusEl.style.color = "var(--accent-emerald)";
-                                statusEl.textContent = "• Live on PeerJS Room Network (Auto-Saved & Screen-Lock Safe)";
-                            }
+                            updateNetworkIndicators("online", "2/2 Live on PeerJS Network (" + formatDisplayRoomCode(shortCode) + ") • Ready for players");
                             if (app.voice.joined) dialActiveVoicePeers();
                         });
 
                         peer.on("connection", function (conn) {
                             conn.on("open", function () {
                                 app.mp.clientConns[conn.peer] = conn;
+                                updateNetworkIndicators("online", "Live on PeerJS Network • Player connected");
                                 if (app.mp.room) {
-                                    conn.send({ type: "STATE_SYNC", room: app.mp.room });
+                                    try { conn.send({ type: "STATE_SYNC", room: app.mp.room }); } catch (e) {}
                                 }
                             });
                             conn.on("data", function (data) {
-                                if (data && data.type === "CLIENT_ACTION") {
-                                    handleClientActionOnHost(data.payload);
+                                if (!data) return;
+                                if (data.type === "PING") {
+                                    if (conn.open) {
+                                        try { conn.send({ type: "PONG", ts: Date.now() }); } catch (e) {}
+                                    }
+                                } else if (data.type === "CLIENT_ACTION") {
+                                    handleClientActionOnHost(data.payload, conn);
                                 }
                             });
                             conn.on("close", function () {
                                 delete app.mp.clientConns[conn.peer];
+                                updateNetworkIndicators("online", null);
+                            });
+                            conn.on("error", function () {
+                                delete app.mp.clientConns[conn.peer];
+                                updateNetworkIndicators("online", null);
                             });
                         });
 
                         peer.on("disconnected", function () {
+                            updateNetworkIndicators("reconnecting", "Signaling paused — auto-reconnecting...");
                             if (app.mp.peer && !app.mp.peer.destroyed) {
                                 try { app.mp.peer.reconnect(); } catch (e) {}
                             }
                         });
 
-                        peer.on("error", function () {
-                            if (statusEl) {
-                                statusEl.style.color = "var(--accent-amber)";
-                                statusEl.textContent = "• Local / Cloud Room Ready (Share Code or Add Bots)";
+                        peer.on("error", function (err) {
+                            var errType = (err && err.type) || "network";
+                            if (errType === "unavailable-id") {
+                                updateNetworkIndicators("offline", "Room ID collision — tap Main Menu and Start New Room");
+                            } else {
+                                updateNetworkIndicators("reconnecting", "Network notice (" + errType + ") — retrying...");
                             }
                         });
-                    } catch (e) {}
-                } else if (statusEl) {
-                    statusEl.textContent = "• Local / Cloud Room Ready (Share Code or Add Bots)";
-                }
+                    } catch (e) {
+                        updateNetworkIndicators("offline", "WebRTC blocked by browser — Bots & Firebase mode active");
+                    }
+                });
 
+                // 10-second heartbeat & state sync keepalive across all connected players
                 app.mp.heartbeatTimer = setInterval(function () {
                     if (!app.mp.isHost || !app.mp.room) return;
                     if (app.mp.peer && app.mp.peer.disconnected && !app.mp.peer.destroyed) {
@@ -4441,26 +4689,62 @@
                     Object.keys(conns).forEach(function (pid) {
                         var c = conns[pid];
                         if (c && c.open) {
-                            try { c.send({ type: "STATE_SYNC", room: app.mp.room }); } catch (e) {}
+                            try {
+                                c.send({ type: "PING", ts: Date.now() });
+                                c.send({ type: "STATE_SYNC", room: app.mp.room });
+                            } catch (e) {}
                         }
                     });
-                }, 4000);
+                    updateNetworkIndicators(null, null);
+                }, 10000);
             }
 
-            function dialHostFromClient(peer, code, playerId, playerName) {
+            function clearClientWatchdog() {
+                if (app.mp.watchdogTimer) {
+                    clearTimeout(app.mp.watchdogTimer);
+                    app.mp.watchdogTimer = null;
+                }
+            }
+
+            function dialHostFromClient(peer, shortCode, playerId, playerName) {
                 if (!peer || peer.destroyed) return;
-                var statusEl = document.getElementById("lobbyNetStatus");
-                var conn = peer.connect("shitshow-room-" + code, { reliable: true });
+                clearClientWatchdog();
+                var targetHostPeerId = getHostPeerId(shortCode);
+                updateNetworkIndicators("reconnecting", "2/3 Finding host room (" + formatDisplayRoomCode(shortCode) + ")...");
+
+                if (app.mp.hostConn) {
+                    try { app.mp.hostConn.close(); } catch (e) {}
+                    app.mp.hostConn = null;
+                }
+
+                var conn = peer.connect(targetHostPeerId, {
+                    reliable: true,
+                    serialization: "json"
+                });
                 app.mp.hostConn = conn;
 
-                conn.on("open", function () {
-                    if (statusEl) {
-                        statusEl.style.color = "var(--accent-emerald)";
-                        statusEl.textContent = "• Connected to Room " + code + "!";
+                // 12-second connection watchdog timer (retries up to 2 times with NAT diagnostics)
+                app.mp.watchdogTimer = setTimeout(function () {
+                    if (app.mp.hostConn && app.mp.hostConn.open) return;
+                    if (app.mp.retryCount < 2) {
+                        app.mp.retryCount += 1;
+                        updateNetworkIndicators("reconnecting", "Retry " + app.mp.retryCount + "/2: Punching through NAT firewall...");
+                        dialHostFromClient(peer, shortCode, playerId, playerName);
+                    } else {
+                        updateNetworkIndicators(
+                            "offline",
+                            "Blocked by strict Wi-Fi / symmetric NAT firewall. Switch one device to mobile data or tap Retry Connection."
+                        );
                     }
+                }, 12000);
+
+                conn.on("open", function () {
+                    clearClientWatchdog();
+                    app.mp.retryCount = 0;
+                    updateNetworkIndicators("reconnecting", "3/3 Handshaking & claiming seat...");
                     conn.send({
                         type: "CLIENT_ACTION",
-                        payload: { kind: "JOIN", playerId: playerId, playerName: playerName }
+                        payload: { kind: "JOIN", playerId: app.mp.myId, playerName: playerName }
                     });
                     if (app.voice.joined) {
                         broadcastVoiceState();
@@ -4469,12 +4753,37 @@
                 });
 
                 conn.on("data", function (data) {
-                    if (data && data.type === "STATE_SYNC" && data.room) {
+                    if (!data) return;
+                    if (data.type === "PING") {
+                        if (conn.open) {
+                            try { conn.send({ type: "PONG", ts: Date.now() }); } catch (e) {}
+                        }
+                        return;
+                    }
+                    if (data.type === "PONG") {
+                        updateNetworkIndicators("online", "Connected to " + formatDisplayRoomCode(shortCode));
+                        return;
+                    }
+                    if (data.type === "JOIN_ACK" && data.room) {
+                        clearClientWatchdog();
+                        if (data.assignedPlayerId && data.assignedPlayerId !== app.mp.myId) {
+                            app.mp.myId = data.assignedPlayerId;
+                        }
+                        app.mp.room = sanitizeRoomState(data.room);
+                        updateNetworkIndicators("online", "Connected to " + formatDisplayRoomCode(shortCode) + " • Seat active!");
+                        saveSessionSnapshots();
+                        renderActiveMultiplayerView();
+                        if (app.voice.joined) dialActiveVoicePeers();
+                        return;
+                    }
+                    if (data.type === "STATE_SYNC" && data.room) {
+                        clearClientWatchdog();
                         var prevRound = app.mp.room ? app.mp.room.roundNum : 0;
                         app.mp.room = sanitizeRoomState(data.room);
                         if (app.mp.room.roundNum !== prevRound) {
                             app.handHidden = false;
                         }
+                        updateNetworkIndicators("online", "Connected to " + formatDisplayRoomCode(shortCode));
                         saveSessionSnapshots();
                         renderActiveMultiplayerView();
                         if (app.voice.joined) dialActiveVoicePeers();
@@ -4482,29 +4791,57 @@
                 });
 
                 conn.on("close", function () {
-                    if (app.mp.roomCode === code && !app.mp.isHost) {
+                    clearClientWatchdog();
+                    if (app.mp.roomCode === shortCode && !app.mp.isHost) {
+                        updateNetworkIndicators("reconnecting", "Connection dropped — auto-reconnecting...");
                         clearTimeout(app.mp.reconnectTimer);
                         app.mp.reconnectTimer = setTimeout(function () {
                             if (app.mp.peer && !app.mp.peer.destroyed) {
                                 if (app.mp.peer.disconnected) {
                                     try { app.mp.peer.reconnect(); } catch (e) {}
                                 }
-                                dialHostFromClient(app.mp.peer, code, playerId, playerName);
+                                dialHostFromClient(app.mp.peer, shortCode, app.mp.myId, playerName);
                             }
-                        }, 1500);
+                        }, 1800);
                     }
+                });
+
+                conn.on("error", function () {
+                    updateNetworkIndicators("reconnecting", "Channel error — retrying handshake...");
                 });
             }
 
-            function joinRoomAsClient(code, playerName, playerId) {
+            function forceReconnectClient() {
+                if (!app.mp.roomCode) return;
+                if (app.mp.isHost) {
+                    if (app.mp.peer && app.mp.peer.disconnected && !app.mp.peer.destroyed) {
+                        try { app.mp.peer.reconnect(); } catch (e) {}
+                    }
+                    hostBroadcastAndSave();
+                    showToast("Broadcasted fresh room state!");
+                    return;
+                }
+                app.mp.retryCount = 0;
+                if (app.mp.peer && !app.mp.peer.destroyed) {
+                    if (app.mp.peer.disconnected) {
+                        try { app.mp.peer.reconnect(); } catch (e) {}
+                    }
+                    dialHostFromClient(app.mp.peer, app.mp.roomCode, app.mp.myId, app.mp.myName);
+                } else {
+                    joinRoomAsClient(app.mp.roomCode, app.mp.myName, app.mp.myId);
+                }
+            }
+
+            function joinRoomAsClient(shortCode, playerName, playerId) {
                 cleanupMultiplayerConnections();
                 app.mp.isHost = false;
-                app.mp.roomCode = code;
+                app.mp.roomCode = shortCode;
                 app.mp.myId = playerId;
                 app.mp.myName = playerName;
+                app.mp.retryCount = 0;
 
                 app.mp.room = sanitizeRoomState({
-                    code: code,
+                    code: shortCode,
                     hostId: "",
                     stage: "lobby",
                     roundNum: 1,
@@ -4525,49 +4862,67 @@
                     submissions: []
                 });
 
+                updateNetworkIndicators("reconnecting", "1/3 Connecting to signaling server...");
                 renderActiveMultiplayerView();
-                var statusEl = document.getElementById("lobbyNetStatus");
-                if (statusEl) statusEl.textContent = "• Connecting to Room " + code + "...";
 
-                if (typeof window.Peer !== "undefined") {
+                waitForPeerLibrary().then(function (loaded) {
+                    if (!loaded || typeof window.Peer === "undefined") {
+                        updateNetworkIndicators("offline", "PeerJS CDN blocked by network — check connection or use Cloud URL");
+                        return;
+                    }
+
                     try {
-                        var peer = new window.Peer(getVoicePeerIdForPlayer(playerId), { debug: 0 });
+                        var peer = new window.Peer(getVoicePeerIdForPlayer(playerId), PEER_ICE_CONFIG);
                         app.mp.peer = peer;
                         bindPeerMediaCalls(peer);
 
                         peer.on("open", function () {
-                            dialHostFromClient(peer, code, playerId, playerName);
+                            dialHostFromClient(peer, shortCode, app.mp.myId, playerName);
                         });
 
                         peer.on("disconnected", function () {
+                            updateNetworkIndicators("reconnecting", "Signaling paused — reconnecting...");
                             if (app.mp.peer && !app.mp.peer.destroyed) {
                                 try { app.mp.peer.reconnect(); } catch (e) {}
                             }
                         });
-                    } catch (e) {}
-                }
 
+                        peer.on("error", function (err) {
+                            var errType = (err && err.type) || "network";
+                            if (errType === "peer-unavailable") {
+                                updateNetworkIndicators("offline", "Room " + formatDisplayRoomCode(shortCode) + " not found — double-check the code or ask Host to keep screen open");
+                            } else {
+                                updateNetworkIndicators("reconnecting", "Signaling notice (" + errType + ") — retrying...");
+                            }
+                        });
+                    } catch (e) {
+                        updateNetworkIndicators("offline", "WebRTC blocked by browser settings.");
+                    }
+                });
+
+                // 10-second PING heartbeat to prevent mobile carriers & Wi-Fi NAT tables from dropping idle sockets
                 app.mp.heartbeatTimer = setInterval(function () {
-                    if (app.mp.isHost || app.mp.roomCode !== code) return;
+                    if (app.mp.isHost || app.mp.roomCode !== shortCode) return;
                     if (app.mp.hostConn && app.mp.hostConn.open) {
                         try {
+                            app.mp.hostConn.send({ type: "PING", ts: Date.now() });
                             app.mp.hostConn.send({
                                 type: "CLIENT_ACTION",
-                                payload: { kind: "HEARTBEAT", playerId: playerId }
+                                payload: { kind: "HEARTBEAT", playerId: app.mp.myId }
                             });
                         } catch (e) {}
                     } else if (app.mp.peer && !app.mp.peer.destroyed) {
                         if (app.mp.peer.disconnected) {
                             try { app.mp.peer.reconnect(); } catch (e) {}
                         }
-                        dialHostFromClient(app.mp.peer, code, playerId, playerName);
+                        dialHostFromClient(app.mp.peer, shortCode, app.mp.myId, playerName);
                     }
-                }, 3500);
+                }, 10000);
 
                 if (app.firebaseUrl) {
                     app.mp.cloudTimer = setInterval(function () {
-                        fetchRoomFromFirebase(code).then(function (remoteRoom) {
-                            if (remoteRoom && remoteRoom.code === code) {
+                        fetchRoomFromFirebase(shortCode).then(function (remoteRoom) {
+                            if (remoteRoom && remoteRoom.code === shortCode) {
                                 app.mp.room = sanitizeRoomState(remoteRoom);
                                 saveSessionSnapshots();
                                 renderActiveMultiplayerView();
@@ -4613,7 +4968,7 @@
                 var badge = document.getElementById("headerRoomBadge");
                 if (badge) {
                     if ((viewName === "viewLobby" || viewName === "viewMpGame") && app.mp.roomCode) {
-                        badge.textContent = "ROOM " + app.mp.roomCode;
+                        badge.textContent = formatDisplayRoomCode(app.mp.roomCode);
                     } else {
                         badge.textContent = "2,450 CARDS";
                     }
@@ -4631,7 +4986,7 @@
                         if (hSnap && hSnap.room && hSnap.room.code) {
                             banner.classList.remove("hidden");
                             document.getElementById("resumeSessionTitle").textContent =
-                                "Resume Hosted Room (" + hSnap.room.code + ")";
+                                "Resume Hosted Room (" + formatDisplayRoomCode(hSnap.room.code) + ")";
                             document.getElementById("resumeSessionSub").textContent =
                                 "Leader: " + hSnap.hostName + " • " + hSnap.room.players.length + " player(s) • Stage: " + hSnap.room.stage.toUpperCase();
                             return;
@@ -4642,7 +4997,7 @@
                         if (cSnap && cSnap.roomCode) {
                             banner.classList.remove("hidden");
                             document.getElementById("resumeSessionTitle").textContent =
-                                "Rejoin Room (" + cSnap.roomCode + ")";
+                                "Rejoin Room (" + formatDisplayRoomCode(cSnap.roomCode) + ")";
                             document.getElementById("resumeSessionSub").textContent =
                                 "Rejoin as " + cSnap.playerName;
                             return;
@@ -4683,7 +5038,7 @@
                 switchView("viewLobby");
 
                 var isHost = app.mp.isHost;
-                document.getElementById("lobbyRoomCodeDisplay").textContent = r.code;
+                document.getElementById("lobbyRoomCodeDisplay").textContent = formatDisplayRoomCode(r.code);
                 document.getElementById("lobbyRoleBadge").textContent = isHost ? "★ ROOM LEADER (HOST)" : "PLAYER IN LOBBY";
                 document.getElementById("lobbySettingsOwnerTag").textContent = isHost ? "YOU CONTROL SETTINGS" : "HOST CONTROLS SETTINGS";
 
@@ -4702,6 +5057,7 @@
                         '</div>';
                 }
                 document.getElementById("lobbyPlayersList").innerHTML = pHtml;
+                updateNetworkIndicators(null, null);
                 renderVoiceBar();
 
                 var winSel = document.getElementById("selectLobbyWinScore");
@@ -4811,6 +5167,7 @@
                         '</div>';
                 }
                 document.getElementById("mpScoreboard").innerHTML = sHtml;
+                updateNetworkIndicators(null, null);
                 renderVoiceBar();
 
                 var chaosBanner = document.getElementById("mpChaosTwistBanner");
@@ -4829,8 +5186,10 @@
 
                 var bCard = r.activeBlack || BLACK_CARDS[0];
                 var reqPick = getEffectiveRequiredPick(r);
-                document.getElementById("mpBlackCardIdBadge").textContent = "SETUP #" + bCard.id + " • " + (bCard.edition || "EDITION #01");
+                document.getElementById("mpBlackCardIdBadge").textContent = "SETUP #" + bCard.id;
                 document.getElementById("mpBlackPickBadge").textContent = reqPick > 1 ? ("PICK " + reqPick) : "PICK 1";
+                var mpSubEl = document.getElementById("mpBlackSubFooter");
+                if (mpSubEl) mpSubEl.textContent = "THE SHIT SHOW • " + (bCard.edition || "EDITION #01");
 
                 var bFavBtn = document.getElementById("btnMpBlackFav");
                 var bIsFav = app.favBlack.has(bCard.id);
@@ -5430,6 +5789,17 @@
                 container.innerHTML = html || '<div style="color:var(--text-muted);font-size:13.5px;">No favorite cards saved yet. Tap ☆ on any Setup or Response card to add it here!</div>';
             }
 
+            function copyTextToClipboard(textToCopy, successMessage) {
+                var tempInp = document.createElement("input");
+                tempInp.value = textToCopy;
+                document.body.appendChild(tempInp);
+                tempInp.select();
+                tempInp.setSelectionRange(0, 999);
+                document.execCommand("copy");
+                document.body.removeChild(tempInp);
+                showToast(successMessage);
+            }
+
             // =========================================================================
             // 11. UNIFIED ACTION DISPATCHER
             // =========================================================================
@@ -5526,14 +5896,14 @@
                     case "createRoom": {
                         var pName = (document.getElementById("inputPlayerName").value || "").trim() || "Host";
                         try { localStorage.setItem(LS_KEYS.NAME, pName); } catch (err) {}
-                        var code = randomRoomCode();
+                        var shortCode = generateShortCode5();
                         var myId = randomPlayerId();
                         app.mp.isHost = true;
                         app.mp.myId = myId;
                         app.mp.myName = pName;
-                        app.mp.roomCode = code;
+                        app.mp.roomCode = shortCode;
                         app.mp.room = sanitizeRoomState({
-                            code: code,
+                            code: shortCode,
                             hostId: myId,
                             stage: "lobby",
                             roundNum: 1,
@@ -5552,7 +5922,7 @@
                                 chaosMode: false,
                                 customCfg: { blackCount: 30, winScore: 7, source: "full", packIds: ["late_night"] }
                             },
-                            players: [{ id: myId, name: pName, score: 0, isBot: false, hand: [] }],
+                            players: [{ id: myId, name: pName, score: 0, isBot: false, hand: [], lastSeen: Date.now() }],
                             blackDrawPile: [],
                             blackDiscardPile: [],
                             whiteDrawPile: [],
@@ -5560,23 +5930,30 @@
                             activeBlack: null,
                             submissions: []
                         });
-                        initHostNetworking(code);
+                        try { window.location.hash = "join=" + formatDisplayRoomCode(shortCode); } catch (err) {}
+                        initHostNetworking(shortCode);
                         hostBroadcastAndSave();
-                        showToast("Room " + code + " created!");
+                        showToast("Room " + formatDisplayRoomCode(shortCode) + " created!");
                         break;
                     }
 
                     case "joinRoom": {
                         var jName = (document.getElementById("inputPlayerName").value || "").trim() || "Player";
-                        var jCode = (document.getElementById("inputJoinCode").value || "").trim().toUpperCase();
-                        if (jCode.length !== 4) {
-                            showToast("Please enter a valid 4-letter Room Code!");
+                        var rawCode = document.getElementById("inputJoinCode").value || "";
+                        var normCode = normalizeRoomCode(rawCode);
+                        if (!normCode) {
+                            showToast("Please enter a valid Room Code (e.g. TSS-7K9M2 or 7K9M2)!");
                             return;
                         }
                         try { localStorage.setItem(LS_KEYS.NAME, jName); } catch (err) {}
-                        joinRoomAsClient(jCode, jName, randomPlayerId());
+                        try { window.location.hash = "join=" + formatDisplayRoomCode(normCode); } catch (err) {}
+                        joinRoomAsClient(normCode, jName, randomPlayerId());
                         break;
                     }
+
+                    case "forceReconnectNow":
+                        forceReconnectClient();
+                        break;
 
                     case "resumeSavedSession": {
                         var hRaw = localStorage.getItem(LS_KEYS.MP_HOST_SNAP);
@@ -5591,7 +5968,7 @@
                                 app.mp.room = sanitizeRoomState(hSnap.room);
                                 initHostNetworking(hSnap.room.code);
                                 renderActiveMultiplayerView();
-                                showToast("Resumed Room " + hSnap.room.code + "!");
+                                showToast("Resumed Room " + formatDisplayRoomCode(hSnap.room.code) + "!");
                                 return;
                             }
                         }
@@ -5599,7 +5976,7 @@
                             var cSnap = JSON.parse(cRaw);
                             if (cSnap && cSnap.roomCode) {
                                 joinRoomAsClient(cSnap.roomCode, cSnap.playerName, cSnap.playerId);
-                                showToast("Rejoining Room " + cSnap.roomCode + "...");
+                                showToast("Rejoining Room " + formatDisplayRoomCode(cSnap.roomCode) + "...");
                             }
                         }
                         break;
@@ -5616,13 +5993,16 @@
 
                     case "copyRoomCode":
                         if (app.mp.roomCode) {
-                            var tempInp = document.createElement("input");
-                            tempInp.value = app.mp.roomCode;
-                            document.body.appendChild(tempInp);
-                            tempInp.select();
-                            document.execCommand("copy");
-                            document.body.removeChild(tempInp);
-                            showToast("Copied Room Code: " + app.mp.roomCode);
+                            var dispCode = formatDisplayRoomCode(app.mp.roomCode);
+                            copyTextToClipboard(dispCode, "Copied Room Code: " + dispCode);
+                        }
+                        break;
+
+                    case "copyInviteLink":
+                        if (app.mp.roomCode) {
+                            var baseHref = window.location.href.split("#")[0];
+                            var inviteUrl = baseHref + "#join=" + formatDisplayRoomCode(app.mp.roomCode);
+                            copyTextToClipboard(inviteUrl, "Copied 1-Tap Join Link!");
                         }
                         break;
 
@@ -5631,6 +6011,7 @@
                         app.mp.room = null;
                         app.mp.roomCode = "";
                         app.handHidden = false;
+                        updateNetworkIndicators("offline", "Disconnected");
                         refreshResumeBanner();
                         switchView("viewHome");
                         break;
@@ -6149,8 +6530,23 @@
             }
 
             // =========================================================================
-            // 12. BOOTSTRAP INITIALIZATION
+            // 12. BOOTSTRAP INITIALIZATION & URL HASH AUTO-FILL (#join=CODE)
             // =========================================================================
+            function checkHashJoinCode() {
+                try {
+                    var h = String(window.location.hash || "");
+                    var m = h.match(/join=([A-Za-z0-9-]+)/i);
+                    if (m && m[1]) {
+                        var norm = normalizeRoomCode(m[1]);
+                        if (norm) {
+                            var joinInp = document.getElementById("inputJoinCode");
+                            if (joinInp) joinInp.value = formatDisplayRoomCode(norm);
+                            showToast("Invite code " + formatDisplayRoomCode(norm) + " loaded — enter your name & tap Join Room!");
+                        }
+                    }
+                } catch (e) {}
+            }
+
             function bootstrap() {
                 try {
                     var savedName = localStorage.getItem(LS_KEYS.NAME);
@@ -6175,7 +6571,10 @@
                 persistFavorites();
                 refreshResumeBanner();
                 switchView("viewHome");
+                checkHashJoinCode();
             }
+
+            window.addEventListener("hashchange", checkHashJoinCode);
 
             if (document.readyState === "loading") {
                 document.addEventListener("DOMContentLoaded", bootstrap);
