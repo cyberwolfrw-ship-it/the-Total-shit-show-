@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>THE SHIT SHOW — Party Card Engine (2,600 Cards &amp; 20 Skins)</title>
+    <title>THE SHIT SHOW — Party Card Engine (2,760 Cards &amp; 20 Skins)</title>
     <!-- Dual-CDN PeerJS Loader (unpkg primary + jsDelivr automatic fallback) -->
     <script>
         window.__peerReadyPromise = new Promise(function (resolve) {
@@ -860,10 +860,10 @@
                     <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
                         <span id="headerBrandTitle" class="brand-wordmark">THE SHIT SHOW</span>
                         <span class="engine-badge">PARTY CARD ENGINE</span>
-                        <span id="headerRoomBadge" class="badge-pill" style="background:rgba(255,255,255,0.08);color:#e2e8f0;">2,600 CARDS</span>
+                        <span id="headerRoomBadge" class="badge-pill" style="background:rgba(255,255,255,0.08);color:#e2e8f0;">2,760 CARDS</span>
                     </div>
                     <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">
-                        480 Setup &bull; 2,120 Response &bull; 100% Original &bull; Cross-Network P2P &amp; Optional TURN Relay
+                        480 Setup &bull; 2,280 Response &bull; 100% Original &bull; Cross-Network P2P &amp; Optional TURN Relay
                     </div>
                 </div>
             </div>
@@ -918,7 +918,7 @@
                     Cross-Network Multiplayer &amp; Solo Party Card Game
                 </h1>
                 <p style="margin:0;color:var(--text-muted);font-size:13.5px;line-height:1.5;max-width:780px;">
-                    Works out-of-the-box with zero configuration over Wi-Fi, hotspot, or mobile data—plus optional Metered Port 80/443 TURN relay support, opt-in Voice Chat, Hide Hand privacy shield, and 2,600 pure original cards.
+                    Works out-of-the-box with zero configuration over Wi-Fi, hotspot, or mobile data—plus optional Metered Port 80/443 TURN relay support, opt-in Voice Chat, Hide Hand privacy shield, and 2,760 pure original cards.
                 </p>
 
                 <!-- Auto-Resume Saved Session Banner -->
@@ -1012,7 +1012,7 @@
                     </div>
 
                     <div class="mode-grid-3">
-                        <button type="button" id="btnSoloModeFull" data-action="setSoloDeckMode" data-mode="full" class="btn-secondary">Full Game (All 2,600)</button>
+                        <button type="button" id="btnSoloModeFull" data-action="setSoloDeckMode" data-mode="full" class="btn-secondary">Full Game (All 2,760)</button>
                         <button type="button" id="btnSoloModePacks" data-action="setSoloDeckMode" data-mode="packs" class="btn-amber">Select Packs (17)</button>
                         <button type="button" id="btnSoloModeCustom" data-action="setSoloDeckMode" data-mode="custom" class="btn-secondary">Custom Match Size</button>
                     </div>
@@ -1165,7 +1165,7 @@
 
                 <!-- Deck Mode Selector -->
                 <div class="mode-grid-3">
-                    <button type="button" id="btnLobbyModeFull" data-action="setLobbyDeckMode" data-mode="full" class="btn-amber">The Total Shit Show (All 2,600)</button>
+                    <button type="button" id="btnLobbyModeFull" data-action="setLobbyDeckMode" data-mode="full" class="btn-amber">The Total Shit Show (All 2,760)</button>
                     <button type="button" id="btnLobbyModePacks" data-action="setLobbyDeckMode" data-mode="packs" class="btn-secondary">Select Packs (17)</button>
                     <button type="button" id="btnLobbyModeCustom" data-action="setLobbyDeckMode" data-mode="custom" class="btn-secondary">Custom Match Size</button>
                 </div>
@@ -1198,7 +1198,7 @@
                 </div>
 
                 <div id="lobbyActiveDeckSummary" style="font-size:13px;font-weight:800;color:var(--accent-amber);">
-                    Selected: 480 Setup / 2,120 Response Cards (THE TOTAL SHIT SHOW)
+                    Selected: 480 Setup / 2,280 Response Cards (THE TOTAL SHIT SHOW)
                 </div>
 
                 <button type="button" id="btnStartMpMatch" data-action="startMpGame" class="btn-emerald" style="width:100%;font-size:15px;padding:14px;">
@@ -1620,12 +1620,12 @@
     </div>
 
     <!-- =========================================================
-         MODAL 4: ALL 2,600 CARDS DIRECTORY (#dirModal)
+         MODAL 4: ALL 2,760 CARDS DIRECTORY (#dirModal)
          ========================================================= -->
     <div id="dirModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
         <div class="modal-card" style="max-width:880px;">
             <div class="modal-head">
-                <strong style="font-size:17px;">&#128214; Card Directory (480 Setup &amp; 2,120 Response)</strong>
+                <strong style="font-size:17px;">&#128214; Card Directory (480 Setup &amp; 2,280 Response)</strong>
                 <button type="button" data-action="closeModals" class="btn-secondary" style="padding:6px 11px;">Close</button>
             </div>
             <div class="modal-body">
@@ -1636,9 +1636,9 @@
                     </select>
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                    <button type="button" id="btnDirFilterAll" data-action="setDirFilter" data-filter="all" class="btn-amber">All (2,450)</button>
-                    <button type="button" id="btnDirFilterBlack" data-action="setDirFilter" data-filter="black" class="btn-secondary">Setup (450)</button>
-                    <button type="button" id="btnDirFilterWhite" data-action="setDirFilter" data-filter="white" class="btn-secondary">Response (2,000)</button>
+                    <button type="button" id="btnDirFilterAll" data-action="setDirFilter" data-filter="all" class="btn-amber">All (2,760)</button>
+                    <button type="button" id="btnDirFilterBlack" data-action="setDirFilter" data-filter="black" class="btn-secondary">Setup (480)</button>
+                    <button type="button" id="btnDirFilterWhite" data-action="setDirFilter" data-filter="white" class="btn-secondary">Response (2,280)</button>
                     <button type="button" id="btnDirFilterDialogue" data-action="setDirFilter" data-filter="dialogue" class="btn-secondary">Dialogue Quotes (650)</button>
                     <button type="button" id="btnDirFilterFavs" data-action="setDirFilter" data-filter="favorites" class="btn-secondary">&#9733; Favorites Only</button>
                 </div>
@@ -2887,6 +2887,18 @@
                 });
             }
 
+
+            var OBJECT_WHITE_RAW = ['A rusted crowbar', 'A 12-inch cast-iron skillet', 'A half-empty bottle of tequila', 'A traffic cone', 'A chainsaw with no chain', 'A bag of wet cement', 'A plunger', 'A roll of industrial duct tape', 'A fire extinguisher', 'A leaf blower', 'A deflated bouncy castle', 'A rotisserie chicken', 'A jar of mayonnaise', 'A bowling ball', 'A katana bought at a mall kiosk', 'A toaster', 'A pressure washer', 'A bag of frozen peas', 'A rubber chicken', 'A traffic ticket', 'A pair of jumper cables', 'A brick', 'A lawnmower', 'A shopping cart', 'A garden hose', 'A wheelbarrow', 'A folding chair', 'A sledgehammer', 'A gallon of bleach', 'A box of baking soda', 'A cordless drill', 'A staple gun', 'A mop bucket', 'A pair of handcuffs', 'A giant foam finger', 'A karaoke microphone', 'A blender', 'A crockpot', 'A microwave', 'A vacuum cleaner', 'A toaster oven', 'A waffle iron', 'A George Foreman grill', 'A deep fryer', 'A blender full of margaritas', 'A cooler full of cheap beer', 'A keg', 'A red Solo cup', 'A ping-pong paddle', 'A pool noodle', 'A kayak paddle', 'A fishing rod', 'A tackle box', 'A pair of binoculars', 'A megaphone', 'An air horn', 'A vuvuzela', 'A kazoo', 'An accordion', 'A bagpipe', 'A tambourine', 'A cowbell', 'A traffic light', 'A stop sign', 'A parking meter', 'A fire hydrant', 'A mailbox', 'A trash can lid', 'A manhole cover', 'A cinder block', 'A bag of kitty litter', 'A litter box', 'A dog crate', 'A retractable leash', 'A squeaky chew toy', 'A giant stuffed bear', 'A porcelain doll', 'A mannequin', 'A cardboard cutout', 'A lava lamp', 'A disco ball', 'A fog machine', 'A strobe light', 'A neon beer sign', 'A beanbag chair', 'A futon', 'An air mattress', 'A weighted blanket', 'A body pillow', 'A memory-foam pillow', 'A shower curtain', 'A bathmat', 'A loofah', 'A backscratcher', 'A pair of tweezers', 'A nail clipper', 'A bottle of IcyHot', 'A tube of superglue', 'A roll of caution tape', 'A zip tie', 'A padlock', 'A crowbar', 'A wrench', 'A screwdriver', 'A tape measure', 'A level', 'A stepladder', 'A wheelbarrow full of dirt', 'A bag of fertilizer', 'A rake', 'A shovel', 'A pitchfork', 'A hedge trimmer', 'A weed whacker', 'A snowblower', 'An ice scraper', 'A jumper pack', 'A spare tire', 'A hubcap', 'A steering wheel lock', 'A fuzzy dice', 'A bobblehead', 'A dashboard hula girl', 'A roof rack', 'A tow strap', 'A jerrycan of gasoline', 'A road flare', 'A first-aid kit', 'A defibrillator', 'A wheelchair', 'A pair of crutches', 'A neck brace', 'A bedpan', 'A stethoscope', 'A tongue depressor', 'A syringe', 'A bottle of Pepto-Bismol', 'A box of laxatives', 'A heating pad', 'An ice pack', 'A pair of Crocs', 'A fanny pack', 'A fanny pack full of snacks', 'A cargo vest', 'A tinfoil hat', 'A propeller beanie', 'A sombrero', 'A Viking helmet', 'A pair of night-vision goggles', 'A ski mask', 'A welding mask', 'A gas mask', 'A rubber duck', 'A squirt gun', 'A Super Soaker', 'A Nerf blaster', 'A slingshot', 'A boomerang', 'A Frisbee', 'A hula hoop'];
+            for (var obi = 0; obi < OBJECT_WHITE_RAW.length; obi++) {
+                WHITE_CARDS.push({
+                    id: wId++,
+                    text: OBJECT_WHITE_RAW[obi],
+                    isDialogue: false,
+                    isObject: true,
+                    edition: "OBJECT ESSENTIALS"
+                });
+            }
+
             // 17 Expansion Packs + ★ My Favorites
             var EXPANSION_PACKS = [
                 { id: "favorites", name: "★ My Favorites", desc: "Your starred Setup & Response cards saved from gameplay or Directory.", bRange: [0, 0], wRange: [0, 0], dRange: [0, 0] },
@@ -3718,7 +3730,7 @@
                 return cloneChaosModifier(CHAOS_MODIFIERS[idx]);
             }
 
-            function blendGuaranteedDialogue(whitePool, packDefs) {
+            function blendGuaranteedObjectsAndDialogue(whitePool, packDefs) {
                 var map = {};
                 for (var i = 0; i < whitePool.length; i++) map[whitePool[i].id] = whitePool[i];
                 for (var p = 0; p < packDefs.length; p++) {
@@ -3731,8 +3743,19 @@
                     }
                 }
                 var currentList = Object.keys(map).map(function (k) { return map[k]; });
+                var objectCount = currentList.filter(function (c) { return c.isObject; }).length;
+                var targetObjects = Math.max(22, Math.ceil(currentList.length * 0.25));
+                if (objectCount < targetObjects) {
+                    var allObjects = shuffle(WHITE_CARDS.filter(function (c) { return c.isObject && !map[c.id]; }));
+                    var needObj = targetObjects - objectCount;
+                    for (var ob = 0; ob < needObj && ob < allObjects.length; ob++) {
+                        map[allObjects[ob].id] = allObjects[ob];
+                    }
+                }
+
+                currentList = Object.keys(map).map(function (k) { return map[k]; });
                 var dialogueCount = currentList.filter(function (c) { return c.isDialogue; }).length;
-                var targetDialogue = Math.max(25, Math.ceil(currentList.length * 0.34));
+                var targetDialogue = Math.max(24, Math.ceil(currentList.length * 0.30));
                 if (dialogueCount < targetDialogue) {
                     var allQuotes = shuffle(WHITE_CARDS.filter(function (c) { return c.isDialogue && !map[c.id]; }));
                     var needed = targetDialogue - dialogueCount;
@@ -3783,7 +3806,7 @@
                 var whiteList = Object.keys(wMap).map(function (k) { return wMap[k]; });
                 if (blackList.length === 0) blackList = BLACK_CARDS.slice(28, 56);
                 if (whiteList.length === 0) whiteList = WHITE_CARDS.slice(0, 80);
-                whiteList = blendGuaranteedDialogue(whiteList, selectedPacks);
+                whiteList = blendGuaranteedObjectsAndDialogue(whiteList, selectedPacks);
 
                 return {
                     black: blackList,
@@ -3860,14 +3883,19 @@
                     label = p.label;
                 } else if (mode === "custom") {
                     var bCnt = Math.max(15, Math.min(480, Number(customBlackCount) || 40));
-                    var wCnt = Math.min(2120, bCnt * 4);
-                    rawBlack = shuffle(dedupeCardsUniqueText(BLACK_CARDS)).slice(0, bCnt);
-                    rawWhite = shuffle(dedupeCardsUniqueText(WHITE_CARDS)).slice(0, wCnt);
-                    label = "Custom Deck (" + bCnt + " Setup / " + wCnt + " Response)";
+                    var wCnt = Math.min(2280, Math.max(80, bCnt * 4));
+                    var uniqueB = shuffle(dedupeCardsUniqueText(BLACK_CARDS)).slice(0, bCnt);
+                    var uniqueWAll = dedupeCardsUniqueText(WHITE_CARDS);
+                    var objPart = shuffle(uniqueWAll.filter(function (c) { return c.isObject; })).slice(0, Math.ceil(wCnt * 0.25));
+                    var quotePart = shuffle(uniqueWAll.filter(function (c) { return c.isDialogue; })).slice(0, Math.ceil(wCnt * 0.30));
+                    var restPart = shuffle(uniqueWAll.filter(function (c) { return !c.isObject && !c.isDialogue; })).slice(0, Math.max(20, wCnt - objPart.length - quotePart.length));
+                    rawBlack = uniqueB;
+                    rawWhite = dedupeCardsUniqueText(objPart.concat(quotePart, restPart));
+                    label = "Custom Deck (" + bCnt + " Setup / " + rawWhite.length + " Response)";
                 } else {
                     rawBlack = BLACK_CARDS;
                     rawWhite = WHITE_CARDS;
-                    label = "The Total Shit Show (All 2,600 Cards)";
+                    label = "The Total Shit Show (All 2,760 Cards)";
                 }
 
                 var uniqueBlack = dedupeCardsUniqueText(rawBlack);
@@ -3875,7 +3903,6 @@
 
                 var freshBlack = filterOutDiscardedCards(uniqueBlack, true, []);
                 if (freshBlack.length < 5) {
-                    // Only recycle background discard pile when virtually all unique Setup cards have been seen
                     uniqueBlack.forEach(function (c) { app.bgDiscardBlack.delete(normalizeCardTextKey(c)); });
                     persistBackgroundDiscardPiles();
                     freshBlack = uniqueBlack.slice();
@@ -3883,7 +3910,6 @@
 
                 var freshWhite = filterOutDiscardedCards(uniqueWhite, false, []);
                 if (freshWhite.length < 40) {
-                    // Only recycle background discard pile when virtually all unique Response cards have been seen
                     uniqueWhite.forEach(function (c) { app.bgDiscardWhite.delete(normalizeCardTextKey(c)); });
                     persistBackgroundDiscardPiles();
                     freshWhite = uniqueWhite.slice();
@@ -3896,29 +3922,97 @@
                 };
             }
 
+            function getAuthoritativeMatchBlacklist(isBlack) {
+                var blocked = new Set();
+                var bgSet = isBlack ? app.bgDiscardBlack : app.bgDiscardWhite;
+                bgSet.forEach(function (k) { blocked.add(k); });
+
+                var ctx = (app.mp && app.mp.room) ? app.mp.room : (app.solo && app.solo.match ? app.solo.match : null);
+                if (!ctx) return blocked;
+
+                if (isBlack) {
+                    var bDisc = ctx.blackDiscardPile || ctx.blackDiscard || [];
+                    for (var i = 0; i < bDisc.length; i++) {
+                        var bk = normalizeCardTextKey(bDisc[i]);
+                        if (bk) blocked.add(bk);
+                    }
+                    if (ctx.activeBlack) {
+                        var ak = normalizeCardTextKey(ctx.activeBlack);
+                        if (ak) blocked.add(ak);
+                    }
+                } else {
+                    var wDisc = ctx.whiteDiscardPile || ctx.whiteDiscard || [];
+                    for (var j = 0; j < wDisc.length; j++) {
+                        var wk = normalizeCardTextKey(wDisc[j]);
+                        if (wk) blocked.add(wk);
+                    }
+                    var pls = ctx.players || [];
+                    for (var p = 0; p < pls.length; p++) {
+                        var hand = pls[p].hand || [];
+                        for (var h = 0; h < hand.length; h++) {
+                            var hk = normalizeCardTextKey(hand[h]);
+                            if (hk) blocked.add(hk);
+                        }
+                    }
+                    var subs = ctx.submissions || [];
+                    for (var s = 0; s < subs.length; s++) {
+                        var sc = subs[s].cards || [];
+                        for (var c = 0; c < sc.length; c++) {
+                            var sk = normalizeCardTextKey(sc[c]);
+                            if (sk) blocked.add(sk);
+                        }
+                    }
+                    var wins = ctx.roundWinners || [];
+                    for (var w = 0; w < wins.length; w++) {
+                        var wc = wins[w].cards || [];
+                        for (var k = 0; k < wc.length; k++) {
+                            var rwk = normalizeCardTextKey(wc[k]);
+                            if (rwk) blocked.add(rwk);
+                        }
+                    }
+                }
+                return blocked;
+            }
+
+            function pushUniqueToDiscard(discardPile, cardsList) {
+                if (!Array.isArray(discardPile)) return;
+                var existing = new Set();
+                for (var i = 0; i < discardPile.length; i++) {
+                    var ek = normalizeCardTextKey(discardPile[i]);
+                    if (ek) existing.add(ek);
+                }
+                for (var j = 0; j < (cardsList || []).length; j++) {
+                    var card = cardsList[j];
+                    var ck = normalizeCardTextKey(card);
+                    if (ck && !existing.has(ck)) {
+                        existing.add(ck);
+                        discardPile.push(card);
+                    }
+                }
+            }
+
             function drawFromPile(drawPile, discardPile, fallbackAll) {
                 var isBlack = (fallbackAll === BLACK_CARDS);
                 var bgSet = isBlack ? app.bgDiscardBlack : app.bgDiscardWhite;
+                var matchBlocked = getAuthoritativeMatchBlacklist(isBlack);
 
-                // Skip any card in drawPile that was already placed in the background discard pile
+                // 1. Draw only a card that is NOT in the shared match discard pile, NOT in any player's hand, and NOT in background discard
                 while (drawPile && drawPile.length > 0) {
                     var candidate = drawPile.shift();
                     var cKey = normalizeCardTextKey(candidate);
-                    if (cKey && !bgSet.has(cKey)) {
+                    if (cKey && !matchBlocked.has(cKey)) {
                         bgSet.add(cKey);
-                        if (discardPile && !discardPile.some(function (d) { return normalizeCardTextKey(d) === cKey; })) {
-                            discardPile.push(candidate);
-                        }
+                        pushUniqueToDiscard(discardPile, [candidate]);
                         persistBackgroundDiscardPiles();
                         return candidate;
                     }
                 }
 
-                // Draw pile is empty: refill ONLY from unseen unique cards first, before ever recycling discardPile
+                // 2. Draw pile exhausted: pull unseen unique cards from the entire master pool (excluding anything already used in this match)
                 var uniquePool = dedupeCardsUniqueText(fallbackAll);
                 var unseenPool = uniquePool.filter(function (c) {
                     var k = normalizeCardTextKey(c);
-                    return k && !bgSet.has(k);
+                    return k && !matchBlocked.has(k);
                 });
 
                 if (unseenPool.length > 0) {
@@ -3927,10 +4021,22 @@
                         drawPile.push(freshBatch[i]);
                     }
                 } else {
-                    // Every single unique card in the entire pool has been played — clear background discard and reshuffle cleanly
+                    // 3. Only if EVERY single unique card in the entire 2,760-card library has been played in this match,
+                    //    recycle the match discard pile (still excluding cards currently in players' hands/active play!)
+                    var inPlayOnly = new Set();
+                    var ctx = (app.mp && app.mp.room) ? app.mp.room : (app.solo && app.solo.match ? app.solo.match : null);
+                    if (ctx && !isBlack) {
+                        (ctx.players || []).forEach(function (pl) {
+                            (pl.hand || []).forEach(function (hc) { inPlayOnly.add(normalizeCardTextKey(hc)); });
+                        });
+                        (ctx.submissions || []).forEach(function (sub) {
+                            (sub.cards || []).forEach(function (sc) { inPlayOnly.add(normalizeCardTextKey(sc)); });
+                        });
+                    }
                     uniquePool.forEach(function (c) { bgSet.delete(normalizeCardTextKey(c)); });
                     if (discardPile) discardPile.splice(0, discardPile.length);
-                    var recycledBatch = shuffle(uniquePool);
+                    var recyclable = uniquePool.filter(function (c) { return !inPlayOnly.has(normalizeCardTextKey(c)); });
+                    var recycledBatch = shuffle(recyclable.length > 0 ? recyclable : uniquePool);
                     for (var j = 0; j < recycledBatch.length; j++) {
                         drawPile.push(recycledBatch[j]);
                     }
@@ -3940,9 +4046,7 @@
                 if (nextCard) {
                     var nKey = normalizeCardTextKey(nextCard);
                     if (nKey) bgSet.add(nKey);
-                    if (discardPile && !discardPile.some(function (d) { return normalizeCardTextKey(d) === nKey; })) {
-                        discardPile.push(nextCard);
-                    }
+                    pushUniqueToDiscard(discardPile, [nextCard]);
                     persistBackgroundDiscardPiles();
                 }
                 return nextCard;
@@ -4294,6 +4398,8 @@
                         var botNeed = Math.max(1, Math.min(rawPick, (p.hand && p.hand.length) || 0));
                         if (!already && p.hand && p.hand.length >= botNeed) {
                             var chosen = p.hand.splice(0, botNeed);
+                            r.whiteDiscardPile = r.whiteDiscardPile || [];
+                            pushUniqueToDiscard(r.whiteDiscardPile, chosen);
                             r.submissions.push({ playerId: p.id, playerName: p.name, cards: chosen });
                             botSubmitted = true;
                         }
@@ -4486,6 +4592,8 @@
                         return pickedIds.indexOf(a.id) - pickedIds.indexOf(b.id);
                     });
                     pl.hand = remainingHand;
+                    r.whiteDiscardPile = r.whiteDiscardPile || [];
+                    pushUniqueToDiscard(r.whiteDiscardPile, chosenCards);
                     r.submissions.push({ playerId: pl.id, playerName: pl.name, cards: chosenCards });
 
                     var hasRando = r.submissions.some(function (s) { return s.playerId === "rando_bot"; });
@@ -5277,7 +5385,7 @@
                 if (badge) {
                     badge.textContent = ((activeViewId === "viewLobby" || activeViewId === "viewMpGame") && app.mp.roomCode)
                         ? formatDisplayRoomCode(app.mp.roomCode)
-                        : "2,600 CARDS";
+                        : "2,760 CARDS";
                 }
                 syncBrandWatermark();
             }
@@ -5360,7 +5468,7 @@
                     } else if (mode === "custom") {
                         var bCnt = Math.max(15, Math.min(480, Number(app.solo.customBlackCount) || 40));
                         document.getElementById("rangeSoloCustomSize").value = String(bCnt);
-                        document.getElementById("soloCustomCountLabel").textContent = bCnt + " Setup + " + Math.min(2120, bCnt * 4) + " Response";
+                        document.getElementById("soloCustomCountLabel").textContent = bCnt + " Setup + " + Math.min(2280, bCnt * 4) + " Response";
                     }
                 }
             }
@@ -5426,14 +5534,14 @@
                         "Selected: " + poolInfo.black.length + " Setup / " + poolInfo.white.length + " Response Cards (" + poolInfo.label + ")";
                 } else if (mode === "custom") {
                     var bCnt = Math.max(15, Math.min(480, Number(r.settings.customBlackCount) || 40));
-                    var wCnt = Math.min(2120, bCnt * 4);
+                    var wCnt = Math.min(2280, bCnt * 4);
                     var rng = document.getElementById("rangeLobbyCustomSize");
                     rng.value = String(bCnt);
                     rng.disabled = !isHost;
                     document.getElementById("lobbyCustomCountLabel").textContent = bCnt + " Setup + " + wCnt + " Response";
                     document.getElementById("lobbyActiveDeckSummary").textContent = "Selected: " + bCnt + " Setup / " + wCnt + " Response Cards";
                 } else {
-                    document.getElementById("lobbyActiveDeckSummary").textContent = "Selected: 480 Setup / 2,120 Response Cards (THE TOTAL SHIT SHOW)";
+                    document.getElementById("lobbyActiveDeckSummary").textContent = "Selected: 480 Setup / 2,280 Response Cards (THE TOTAL SHIT SHOW)";
                 }
             }
 
