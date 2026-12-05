@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>THE SHIT SHOW — Party Card Engine (2,760 Cards &amp; 20 Skins)</title>
+    <title>THE SHIT SHOW — Party Card Engine (2,920 Cards &amp; 20 Skins)</title>
     <!-- Dual-CDN PeerJS Loader (unpkg primary + jsDelivr automatic fallback) -->
     <script>
         window.__peerReadyPromise = new Promise(function (resolve) {
@@ -387,127 +387,193 @@
             box-shadow: 0 12px 24px rgba(251, 191, 36, 0.36) !important;
         }
 
-        /* 20 Distinct Live Card Skins */
+        /* 20 Ultra-Detailed Live Card Skins */
+        .setup-card::before, .response-card::before, .hand-card-tile::before {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border-radius: 13px;
+            border: 1px solid var(--card-inner-frame, rgba(255, 255, 255, 0.08));
+            pointer-events: none;
+            z-index: 1;
+        }
+        .setup-card::after, .response-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--card-overlay-pattern, none);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .setup-card > *, .response-card > *, .hand-card-tile > * {
+            position: relative;
+            z-index: 2;
+        }
+
         html[data-card-skin="classic"] {
-            --setup-bg: #0a0b10;
+            --setup-bg: radial-gradient(circle at 20% 15%, #161822 0%, #07080c 100%);
             --setup-fg: #ffffff;
-            --setup-border: rgba(255, 255, 255, 0.18);
-            --resp-bg: #ffffff;
-            --resp-fg: #0b0d12;
-            --resp-border: #e2e8f0;
-        }
-        html[data-card-skin="velvet"] {
-            --setup-bg: radial-gradient(circle at 50% 25%, #2e1042 0%, #0d0714 100%);
-            --setup-fg: #fef3c7;
-            --setup-border: #eab308;
-            --resp-bg: #fffdf5;
-            --resp-fg: #1c1917;
-            --resp-border: #ca8a04;
-        }
-        html[data-card-skin="neon"] {
-            --setup-bg: radial-gradient(circle at 50% 0%, #2e1065 0%, #09090b 85%);
-            --setup-fg: #fdf4ff;
-            --setup-border: #e879f9;
-            --resp-bg: #fdf4ff;
-            --resp-fg: #1e1b4b;
-            --resp-border: #c026d3;
-        }
-        html[data-card-skin="linen"] {
-            --setup-bg: repeating-linear-gradient(45deg, #0d0e14 0px, #0d0e14 3px, #151822 3px, #151822 6px);
-            --setup-fg: #ffffff;
-            --setup-border: rgba(255, 255, 255, 0.25);
-            --resp-bg: #fafaf9;
+            --setup-border: rgba(255, 255, 255, 0.24);
+            --resp-bg: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
             --resp-fg: #0b0d12;
             --resp-border: #cbd5e1;
+            --card-inner-frame: rgba(148, 163, 184, 0.16);
+            --card-overlay-pattern: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 0) 0 0 / 16px 16px;
+            --card-shadow: 0 22px 44px -12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255,255,255,0.14);
+        }
+        html[data-card-skin="velvet"] {
+            --setup-bg: radial-gradient(circle at 50% 20%, #3b1254 0%, #160722 65%, #09030f 100%);
+            --setup-fg: #fef3c7;
+            --setup-border: #eab308;
+            --resp-bg: radial-gradient(circle at 50% 0%, #fffef7 0%, #fef9c3 100%);
+            --resp-fg: #291d0e;
+            --resp-border: #ca8a04;
+            --card-inner-frame: rgba(234, 179, 8, 0.42);
+            --card-overlay-pattern: repeating-linear-gradient(45deg, rgba(234,179,8,0.04) 0px, rgba(234,179,8,0.04) 2px, transparent 2px, transparent 10px);
+            --card-shadow: 0 22px 46px -10px rgba(88, 28, 135, 0.65), inset 0 0 28px rgba(234, 179, 8, 0.16);
+        }
+        html[data-card-skin="neon"] {
+            --setup-bg: radial-gradient(circle at 80% 10%, #4c1d95 0%, #1e1b4b 45%, #07070b 100%);
+            --setup-fg: #fdf4ff;
+            --setup-border: #e879f9;
+            --resp-bg: linear-gradient(145deg, #fdf4ff 0%, #f5d0fe 100%);
+            --resp-fg: #2e1065;
+            --resp-border: #c026d3;
+            --card-inner-frame: rgba(232, 121, 249, 0.45);
+            --card-overlay-pattern: linear-gradient(90deg, rgba(56,189,248,0.06) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(rgba(232,121,249,0.06) 1px, transparent 1px) 0 0 / 22px 22px;
+            --card-shadow: 0 0 28px rgba(217, 70, 239, 0.35), 0 18px 36px rgba(0,0,0,0.85);
+        }
+        html[data-card-skin="linen"] {
+            --setup-bg: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 4px), repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 4px), #11131a;
+            --setup-fg: #f8fafc;
+            --setup-border: #94a3b8;
+            --resp-bg: repeating-linear-gradient(0deg, rgba(15,23,42,0.025) 0px, rgba(15,23,42,0.025) 1px, transparent 1px, transparent 4px), repeating-linear-gradient(90deg, rgba(15,23,42,0.025) 0px, rgba(15,23,42,0.025) 1px, transparent 1px, transparent 4px), #faf8f5;
+            --resp-fg: #0f172a;
+            --resp-border: #94a3b8;
+            --card-inner-frame: rgba(148, 163, 184, 0.35);
+            --card-shadow: 0 18px 36px rgba(0,0,0,0.8), inset 0 0 18px rgba(0,0,0,0.2);
         }
         html[data-card-skin="crimson"] {
-            --setup-bg: radial-gradient(circle at 50% 20%, #3b0712 0%, #09090b 90%);
+            --setup-bg: radial-gradient(circle at 30% 20%, #500718 0%, #24040c 60%, #090305 100%);
             --setup-fg: #ffe4e6;
-            --setup-border: #f43f5e;
-            --resp-bg: #fff1f2;
+            --setup-border: #fb7185;
+            --resp-bg: radial-gradient(circle at 70% 15%, #fff1f2 0%, #ffe4e6 100%);
             --resp-fg: #4c0519;
             --resp-border: #e11d48;
+            --card-inner-frame: rgba(244, 63, 94, 0.42);
+            --card-overlay-pattern: radial-gradient(circle at 85% 85%, rgba(244,63,94,0.14) 0%, transparent 55%);
+            --card-shadow: 0 20px 44px -10px rgba(225, 29, 72, 0.42);
         }
         html[data-card-skin="holo"] {
-            --setup-bg: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #042f2e 100%);
+            --setup-bg: linear-gradient(125deg, #0f172a 0%, #311042 35%, #0c4a6e 70%, #064e3b 100%);
             --setup-fg: #e0f2fe;
             --setup-border: #38bdf8;
-            --resp-bg: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 50%, #fae8ff 100%);
+            --resp-bg: linear-gradient(125deg, #f8fafc 0%, #e0f2fe 32%, #fae8ff 66%, #dcfce7 100%);
             --resp-fg: #0f172a;
-            --resp-border: #818cf8;
+            --resp-border: #6366f1;
+            --card-inner-frame: rgba(56, 189, 248, 0.5);
+            --card-overlay-pattern: linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.16) 45%, rgba(56,189,248,0.18) 55%, transparent 75%);
+            --card-shadow: 0 20px 45px -10px rgba(56, 189, 248, 0.38);
         }
         html[data-card-skin="marble"] {
-            --setup-bg: linear-gradient(160deg, #18181b 0%, #27272a 48%, #09090b 100%);
+            --setup-bg: linear-gradient(155deg, #1c1917 0%, #292524 35%, #0c0a09 70%, #27272a 100%);
             --setup-fg: #fef08a;
-            --setup-border: #d97706;
-            --resp-bg: linear-gradient(160deg, #ffffff 0%, #f1f5f9 55%, #e2e8f0 100%);
-            --resp-fg: #09090b;
-            --resp-border: #b45309;
+            --setup-border: #f59e0b;
+            --resp-bg: linear-gradient(155deg, #ffffff 0%, #f1f5f9 42%, #e2e8f0 72%, #f8fafc 100%);
+            --resp-fg: #1c1917;
+            --resp-border: #d97706;
+            --card-inner-frame: rgba(245, 158, 11, 0.45);
+            --card-overlay-pattern: linear-gradient(32deg, transparent 42%, rgba(251,191,36,0.11) 46%, rgba(251,191,36,0.03) 50%, transparent 55%);
+            --card-shadow: 0 22px 44px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(254, 240, 138, 0.35);
         }
         html[data-card-skin="terminal"] {
-            --setup-bg: #021208;
+            --setup-bg: radial-gradient(circle at 50% 50%, #052e16 0%, #020c06 100%);
             --setup-fg: #4ade80;
             --setup-border: #22c55e;
-            --resp-bg: #f0fdf4;
+            --resp-bg: #ecfdf5;
             --resp-fg: #052e16;
             --resp-border: #16a34a;
             --card-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --card-inner-frame: rgba(34, 197, 94, 0.45);
+            --card-overlay-pattern: repeating-linear-gradient(0deg, rgba(34,197,94,0.07) 0px, rgba(34,197,94,0.07) 1px, transparent 1px, transparent 3px);
+            --card-shadow: 0 0 24px rgba(34, 197, 94, 0.28), 0 18px 36px rgba(0,0,0,0.9);
         }
         html[data-card-skin="slime"] {
-            --setup-bg: radial-gradient(circle at 50% 20%, #1a2e05 0%, #090d04 90%);
+            --setup-bg: radial-gradient(circle at 25% 15%, #365314 0%, #1a2e05 55%, #090d04 100%);
             --setup-fg: #ecfccb;
-            --setup-border: #84cc16;
-            --resp-bg: #f7fee7;
+            --setup-border: #a3e635;
+            --resp-bg: radial-gradient(circle at 80% 85%, #d9f99d 0%, #f7fee7 100%);
             --resp-fg: #1a2e05;
             --resp-border: #65a30d;
+            --card-inner-frame: rgba(163, 230, 53, 0.48);
+            --card-overlay-pattern: radial-gradient(circle at 18% 82%, rgba(132,204,22,0.18) 0%, transparent 35%), radial-gradient(circle at 82% 20%, rgba(163,230,53,0.16) 0%, transparent 30%);
+            --card-shadow: 0 18px 40px rgba(101, 163, 13, 0.35);
         }
         html[data-card-skin="amethyst"] {
-            --setup-bg: linear-gradient(145deg, #1e1035 0%, #0f071c 100%);
+            --setup-bg: linear-gradient(145deg, #2e1065 0%, #1e1035 55%, #090412 100%);
             --setup-fg: #f3e8ff;
-            --setup-border: #a855f7;
-            --resp-bg: #faf5ff;
+            --setup-border: #c084fc;
+            --resp-bg: linear-gradient(145deg, #faf5ff 0%, #ede9fe 100%);
             --resp-fg: #3b0764;
             --resp-border: #9333ea;
+            --card-inner-frame: rgba(192, 132, 252, 0.45);
+            --card-overlay-pattern: conic-gradient(from 45deg at 85% 15%, rgba(168,85,247,0.14), transparent 40%);
+            --card-shadow: 0 20px 42px rgba(126, 34, 206, 0.38);
         }
         html[data-card-skin="arctic"] {
-            --setup-bg: linear-gradient(145deg, #082f49 0%, #0c192c 100%);
+            --setup-bg: linear-gradient(145deg, #075985 0%, #082f49 52%, #061220 100%);
             --setup-fg: #e0f2fe;
-            --setup-border: #38bdf8;
-            --resp-bg: #f0f9ff;
+            --setup-border: #7dd3fc;
+            --resp-bg: linear-gradient(145deg, #f0f9ff 0%, #bae6fd 100%);
             --resp-fg: #0c4a6e;
             --resp-border: #0284c7;
+            --card-inner-frame: rgba(125, 211, 252, 0.45);
+            --card-overlay-pattern: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, transparent 45%, rgba(56,189,248,0.12) 100%);
+            --card-shadow: 0 20px 42px rgba(2, 132, 199, 0.35);
         }
         html[data-card-skin="vaporwave"] {
-            --setup-bg: linear-gradient(135deg, #2e1065 0%, #4c0519 100%);
+            --setup-bg: linear-gradient(135deg, #3b0764 0%, #831843 55%, #1e1b4b 100%);
             --setup-fg: #fce7f3;
             --setup-border: #f472b6;
-            --resp-bg: linear-gradient(135deg, #fdf2f8 0%, #eff6ff 100%);
-            --resp-fg: #4a044e;
+            --resp-bg: linear-gradient(135deg, #fdf2f8 0%, #dbeafe 100%);
+            --resp-fg: #500724;
             --resp-border: #db2777;
+            --card-inner-frame: rgba(244, 114, 182, 0.48);
+            --card-overlay-pattern: repeating-linear-gradient(0deg, rgba(244,114,182,0.08) 0px, rgba(244,114,182,0.08) 2px, transparent 2px, transparent 14px);
+            --card-shadow: 0 20px 44px rgba(219, 39, 119, 0.36);
         }
         html[data-card-skin="blueprint"] {
-            --setup-bg: #0c2442;
+            --setup-bg: #0a2540;
             --setup-fg: #e0f2fe;
             --setup-border: #38bdf8;
             --resp-bg: #f0f9ff;
             --resp-fg: #0c4a6e;
             --resp-border: #0284c7;
+            --card-inner-frame: rgba(56, 189, 248, 0.55);
+            --card-overlay-pattern: linear-gradient(rgba(56,189,248,0.11) 1px, transparent 1px) 0 0 / 18px 18px, linear-gradient(90deg, rgba(56,189,248,0.11) 1px, transparent 1px) 0 0 / 18px 18px;
+            --card-shadow: 0 20px 40px rgba(2, 132, 199, 0.32);
         }
         html[data-card-skin="bullion"] {
-            --setup-bg: linear-gradient(145deg, #1c170d 0%, #0c0a06 100%);
-            --setup-fg: #fde047;
-            --setup-border: #eab308;
-            --resp-bg: linear-gradient(145deg, #fefce8 0%, #fef08a 100%);
+            --setup-bg: linear-gradient(145deg, #29200d 0%, #171207 55%, #090703 100%);
+            --setup-fg: #fef08a;
+            --setup-border: #facc15;
+            --resp-bg: linear-gradient(145deg, #fefce8 0%, #fde047 100%);
             --resp-fg: #422006;
-            --resp-border: #ca8a04;
+            --resp-border: #b45309;
+            --card-inner-frame: rgba(250, 204, 21, 0.55);
+            --card-overlay-pattern: repeating-linear-gradient(-45deg, rgba(250,204,21,0.06) 0px, rgba(250,204,21,0.06) 3px, transparent 3px, transparent 12px);
+            --card-shadow: 0 22px 46px rgba(202, 138, 4, 0.38), inset 0 1px 0 rgba(254, 240, 138, 0.5);
         }
         html[data-card-skin="tarot"] {
-            --setup-bg: radial-gradient(circle at 50% 50%, #1c1917 0%, #09090b 100%);
+            --setup-bg: radial-gradient(circle at 50% 45%, #292118 0%, #14100c 70%, #070605 100%);
             --setup-fg: #fef3c7;
             --setup-border: #f59e0b;
-            --resp-bg: #fffbeb;
+            --resp-bg: radial-gradient(circle at 50% 50%, #fffbeb 0%, #fef3c7 100%);
             --resp-fg: #292524;
-            --resp-border: #d97706;
+            --resp-border: #b45309;
+            --card-inner-frame: rgba(245, 158, 11, 0.55);
+            --card-overlay-pattern: radial-gradient(circle at 50% 50%, transparent 56%, rgba(245,158,11,0.12) 58%, transparent 60%);
+            --card-shadow: 0 22px 46px rgba(180, 83, 9, 0.38);
         }
         html[data-card-skin="comic"] {
             --setup-bg: #18181b;
@@ -516,30 +582,41 @@
             --resp-bg: #ffffff;
             --resp-fg: #09090b;
             --resp-border: #09090b;
+            --card-inner-frame: rgba(251, 191, 36, 0.55);
+            --card-overlay-pattern: radial-gradient(rgba(251,191,36,0.12) 1.5px, transparent 0) 0 0 / 10px 10px;
+            --card-shadow: 6px 6px 0px #fbbf24, 0 18px 34px rgba(0,0,0,0.85);
         }
         html[data-card-skin="matcha"] {
-            --setup-bg: #112219;
+            --setup-bg: linear-gradient(155deg, #143324 0%, #0d2117 65%, #07120c 100%);
             --setup-fg: #ecfdf5;
             --setup-border: #34d399;
-            --resp-bg: #ecfdf5;
+            --resp-bg: linear-gradient(155deg, #ecfdf5 0%, #d1fae5 100%);
             --resp-fg: #064e3b;
-            --resp-border: #10b981;
+            --resp-border: #059669;
+            --card-inner-frame: rgba(52, 211, 153, 0.42);
+            --card-overlay-pattern: radial-gradient(circle at 90% 10%, rgba(52,211,153,0.15) 0%, transparent 45%);
+            --card-shadow: 0 20px 40px rgba(5, 150, 105, 0.3);
         }
         html[data-card-skin="carbon"] {
-            --setup-bg: repeating-linear-gradient(45deg, #121216 0px, #121216 4px, #1b1b22 4px, #1b1b22 8px);
+            --setup-bg: repeating-linear-gradient(45deg, #111115 0px, #111115 4px, #1e1e26 4px, #1e1e26 8px);
             --setup-fg: #f8fafc;
-            --setup-border: #71717a;
-            --resp-bg: #f4f4f5;
+            --setup-border: #a1a1aa;
+            --resp-bg: repeating-linear-gradient(45deg, #f4f4f5 0px, #f4f4f5 4px, #e4e4e7 4px, #e4e4e7 8px);
             --resp-fg: #09090b;
             --resp-border: #52525b;
+            --card-inner-frame: rgba(161, 161, 170, 0.42);
+            --card-shadow: 0 20px 42px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255,255,255,0.2);
         }
         html[data-card-skin="champagne"] {
-            --setup-bg: #1c1917;
+            --setup-bg: linear-gradient(150deg, #292524 0%, #1c1917 65%, #0c0a09 100%);
             --setup-fg: #fafaf9;
-            --setup-border: #d6d3d1;
-            --resp-bg: #faf7f0;
+            --setup-border: #e7e5e4;
+            --resp-bg: linear-gradient(150deg, #fdfbf7 0%, #f5efe6 100%);
             --resp-fg: #1c1917;
             --resp-border: #a8a29e;
+            --card-inner-frame: rgba(214, 211, 209, 0.45);
+            --card-overlay-pattern: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 0) 0 0 / 14px 14px;
+            --card-shadow: 0 20px 42px rgba(0, 0, 0, 0.85);
         }
         html[data-card-skin="glitch"] {
             --setup-bg: linear-gradient(180deg, #18181b 0%, #09090b 100%);
@@ -548,6 +625,9 @@
             --resp-bg: #f4f4f5;
             --resp-fg: #09090b;
             --resp-border: #f43f5e;
+            --card-inner-frame: rgba(244, 63, 94, 0.5);
+            --card-overlay-pattern: repeating-linear-gradient(0deg, rgba(34,211,238,0.06) 0px, rgba(34,211,238,0.06) 2px, rgba(244,63,94,0.06) 2px, rgba(244,63,94,0.06) 4px, transparent 4px, transparent 18px);
+            --card-shadow: -3px 0 0 rgba(34,211,238,0.65), 3px 0 0 rgba(244,63,94,0.65), 0 18px 36px rgba(0,0,0,0.9);
         }
 
         .blank-slot {
@@ -860,10 +940,10 @@
                     <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
                         <span id="headerBrandTitle" class="brand-wordmark">THE SHIT SHOW</span>
                         <span class="engine-badge">PARTY CARD ENGINE</span>
-                        <span id="headerRoomBadge" class="badge-pill" style="background:rgba(255,255,255,0.08);color:#e2e8f0;">2,760 CARDS</span>
+                        <span id="headerRoomBadge" class="badge-pill" style="background:rgba(255,255,255,0.08);color:#e2e8f0;">2,920 CARDS</span>
                     </div>
                     <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">
-                        480 Setup &bull; 2,280 Response &bull; 100% Original &bull; Cross-Network P2P &amp; Optional TURN Relay
+                        480 Setup &bull; 2,440 Response &bull; 100% Original &bull; Cross-Network P2P &amp; Optional TURN Relay
                     </div>
                 </div>
             </div>
@@ -918,7 +998,7 @@
                     Cross-Network Multiplayer &amp; Solo Party Card Game
                 </h1>
                 <p style="margin:0;color:var(--text-muted);font-size:13.5px;line-height:1.5;max-width:780px;">
-                    Works out-of-the-box with zero configuration over Wi-Fi, hotspot, or mobile data—plus optional Metered Port 80/443 TURN relay support, opt-in Voice Chat, Hide Hand privacy shield, and 2,760 pure original cards.
+                    Works out-of-the-box with zero configuration over Wi-Fi, hotspot, or mobile data—plus optional Metered Port 80/443 TURN relay support, opt-in Voice Chat, Hide Hand privacy shield, and 2,920 pure original cards.
                 </p>
 
                 <!-- Auto-Resume Saved Session Banner -->
@@ -1012,7 +1092,7 @@
                     </div>
 
                     <div class="mode-grid-3">
-                        <button type="button" id="btnSoloModeFull" data-action="setSoloDeckMode" data-mode="full" class="btn-secondary">Full Game (All 2,760)</button>
+                        <button type="button" id="btnSoloModeFull" data-action="setSoloDeckMode" data-mode="full" class="btn-secondary">Full Game (All 2,920)</button>
                         <button type="button" id="btnSoloModePacks" data-action="setSoloDeckMode" data-mode="packs" class="btn-amber">Select Packs (17)</button>
                         <button type="button" id="btnSoloModeCustom" data-action="setSoloDeckMode" data-mode="custom" class="btn-secondary">Custom Match Size</button>
                     </div>
@@ -1165,7 +1245,7 @@
 
                 <!-- Deck Mode Selector -->
                 <div class="mode-grid-3">
-                    <button type="button" id="btnLobbyModeFull" data-action="setLobbyDeckMode" data-mode="full" class="btn-amber">The Total Shit Show (All 2,760)</button>
+                    <button type="button" id="btnLobbyModeFull" data-action="setLobbyDeckMode" data-mode="full" class="btn-amber">The Total Shit Show (All 2,920)</button>
                     <button type="button" id="btnLobbyModePacks" data-action="setLobbyDeckMode" data-mode="packs" class="btn-secondary">Select Packs (17)</button>
                     <button type="button" id="btnLobbyModeCustom" data-action="setLobbyDeckMode" data-mode="custom" class="btn-secondary">Custom Match Size</button>
                 </div>
@@ -1198,7 +1278,7 @@
                 </div>
 
                 <div id="lobbyActiveDeckSummary" style="font-size:13px;font-weight:800;color:var(--accent-amber);">
-                    Selected: 480 Setup / 2,280 Response Cards (THE TOTAL SHIT SHOW)
+                    Selected: 480 Setup / 2,440 Response Cards (THE TOTAL SHIT SHOW)
                 </div>
 
                 <button type="button" id="btnStartMpMatch" data-action="startMpGame" class="btn-emerald" style="width:100%;font-size:15px;padding:14px;">
@@ -1290,7 +1370,7 @@
                 </div>
 
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:11px;font-weight:900;color:var(--text-muted);letter-spacing:0.04em;">
-                    <span id="mpBlackSubFooter">THE SHIT SHOW &bull; EDITION #01</span>
+                    <span id="mpBlackSubFooter">THE SHIT SHOW &bull; Everyday Chaos</span>
                     <span id="mpLivePreviewTag" style="color:var(--accent-amber);"></span>
                 </div>
             </div>
@@ -1427,7 +1507,7 @@
                     Loading prompt...
                 </div>
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:11px;font-weight:900;color:var(--text-muted);letter-spacing:0.04em;">
-                    <span id="soloBlackSubFooter">THE SHIT SHOW &bull; EDITION #01</span>
+                    <span id="soloBlackSubFooter">THE SHIT SHOW &bull; Everyday Chaos</span>
                     <span id="soloLivePreviewTag" style="color:var(--accent-amber);"></span>
                 </div>
             </div>
@@ -1528,7 +1608,7 @@
                 </div>
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:10px;font-weight:900;opacity:0.68;">
                     <span id="bigCardSetupBrand">THE SHIT SHOW</span>
-                    <span id="bigCardSetupEdition">EDITION #01</span>
+                    <span id="bigCardSetupEdition">Everyday Chaos</span>
                 </div>
             </div>
 
@@ -1545,7 +1625,7 @@
 
                 <div style="display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:900;opacity:0.68;">
                     <span id="bigCardRespBrand">THE SHIT SHOW</span>
-                    <span id="bigCardEditionTag">EDITION #01 &bull; &larr; Swipe &rarr;</span>
+                    <span id="bigCardEditionTag">&larr; Swipe &rarr;</span>
                 </div>
             </div>
 
@@ -1582,7 +1662,7 @@
                         </div>
                         <div style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:900;opacity:0.7;">
                             <span>THE SHIT SHOW</span>
-                            <span>EDITION #05</span>
+                            <span>Awkward Family Dinner</span>
                         </div>
                     </div>
 
@@ -1596,7 +1676,7 @@
                         </div>
                         <div style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:900;opacity:0.65;">
                             <span>THE SHIT SHOW</span>
-                            <span>EDITION #01</span>
+                            <span>Everyday Chaos</span>
                         </div>
                     </div>
                 </div>
@@ -1620,12 +1700,12 @@
     </div>
 
     <!-- =========================================================
-         MODAL 4: ALL 2,760 CARDS DIRECTORY (#dirModal)
+         MODAL 4: ALL 2,920 CARDS DIRECTORY (#dirModal)
          ========================================================= -->
     <div id="dirModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
         <div class="modal-card" style="max-width:880px;">
             <div class="modal-head">
-                <strong style="font-size:17px;">&#128214; Card Directory (480 Setup &amp; 2,280 Response)</strong>
+                <strong style="font-size:17px;">&#128214; Card Directory (480 Setup &amp; 2,440 Response)</strong>
                 <button type="button" data-action="closeModals" class="btn-secondary" style="padding:6px 11px;">Close</button>
             </div>
             <div class="modal-body">
@@ -1636,9 +1716,9 @@
                     </select>
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                    <button type="button" id="btnDirFilterAll" data-action="setDirFilter" data-filter="all" class="btn-amber">All (2,760)</button>
+                    <button type="button" id="btnDirFilterAll" data-action="setDirFilter" data-filter="all" class="btn-amber">All (2,920)</button>
                     <button type="button" id="btnDirFilterBlack" data-action="setDirFilter" data-filter="black" class="btn-secondary">Setup (480)</button>
-                    <button type="button" id="btnDirFilterWhite" data-action="setDirFilter" data-filter="white" class="btn-secondary">Response (2,280)</button>
+                    <button type="button" id="btnDirFilterWhite" data-action="setDirFilter" data-filter="white" class="btn-secondary">Response (2,440)</button>
                     <button type="button" id="btnDirFilterDialogue" data-action="setDirFilter" data-filter="dialogue" class="btn-secondary">Dialogue Quotes (650)</button>
                     <button type="button" id="btnDirFilterFavs" data-action="setDirFilter" data-filter="favorites" class="btn-secondary">&#9733; Favorites Only</button>
                 </div>
@@ -2867,7 +2947,7 @@
                 WHITE_CARDS.push({ id: wId++, text: baseW, isDialogue: false, edition: wEdStr });
             }
             for (var di = 0; di < 650; di++) {
-                WHITE_CARDS.push({ id: wId++, text: DIALOGUE_QUOTES[di % DIALOGUE_QUOTES.length], isDialogue: true, edition: "EDITION #01" });
+                WHITE_CARDS.push({ id: wId++, text: DIALOGUE_QUOTES[di % DIALOGUE_QUOTES.length], isDialogue: true, edition: "Everyday Chaos" });
             }
             for (var pi = 0; pi < PEOPLE_NAMES.length; pi++) {
                 WHITE_CARDS.push({ id: wId++, text: PEOPLE_NAMES[pi], isDialogue: false, edition: "EDITION #16" });
@@ -2899,27 +2979,66 @@
                 });
             }
 
+
+            var MORE_OBJECT_WHITE_RAW = ['A toaster full of wet spaghetti', 'A rusted shovel', 'A bowling pin', 'A mannequin arm', 'A traffic cone filled with ranch dressing', 'A broken lawn chair', 'A sack of potatoes', 'A cinder block', 'A rubber mallet', 'A toilet plunger', 'A garden gnome', 'A pink plastic flamingo', 'A kiddie pool', 'A slip-n-slide', 'A trampoline spring', 'A rusty bicycle chain', 'A steering wheel', 'A fuzzy steering wheel cover', 'A catalytic converter', 'A car battery', 'A pair of jumper cables', 'A flat spare tire', 'A traffic cone', 'A parking boot', 'A megaphone', 'A bullhorn', 'A walkie-talkie', 'A pager from 1996', 'A flip phone', 'A tangled ball of extension cords', 'A power strip', 'A lava lamp', 'A plasma globe', 'A disco ball', 'A fog machine', 'A bubble machine', 'A cotton candy machine', 'A snow cone maker', 'A slushie machine', 'A chocolate fountain', 'A fondue pot', 'A chafing dish', 'A crockpot', 'An air fryer', 'An Instant Pot', 'A rice cooker', 'A bread maker', 'A Panini press', 'A meat slicer', 'A food dehydrator', 'A vacuum sealer', 'A rolling pin', 'A meat tenderizer', 'A cheese grater', 'A colander', 'A ladle', 'A spatula', 'A pair of tongs', 'A turkey baster', 'A corkscrew', 'A bottle opener', 'A flask', 'A beer bong', 'A funnel', 'A Solo cup', 'A ping-pong ball', 'A dartboard', 'A pool cue', 'A bowling shoe', 'A roller skate', 'A skateboard', 'A pogo stick', 'A unicycle', 'A tandem bicycle', 'A mobility scooter', 'A golf cart', 'A shopping basket', 'A price gun', 'A barcode scanner', 'A cash register', 'A wet floor sign', 'A velvet rope', 'A stanchion', 'A turnstile', 'A parking ticket', 'A speeding radar gun', 'A breathalyzer', 'A pair of fuzzy handcuffs', 'A straitjacket', 'A hospital bedpan', 'A crutch', 'A knee scooter', 'A neck pillow', 'A sleep mask', 'A pair of earplugs', 'A white noise machine', 'A humidifier', 'A space heater', 'A box fan', 'A ceiling fan blade', 'A thermostat', 'A smoke detector', 'A fire extinguisher', 'A fire axe', 'A crowbar', 'A bolt cutter', 'A pipe wrench', 'A plunger', 'A drain snake', 'A septic tank lid', 'A port-a-potty', 'A bidet attachment', 'A roll of single-ply toilet paper', 'A bath bomb', 'A rubber duck', 'A loofah on a stick', 'A backscratcher', 'A toenail clipper', 'A pair of tweezers', 'A nose hair trimmer', 'A toupee', 'A pair of dentures', 'A glass eye', 'A prosthetic leg', 'A fanny pack', 'A cargo short', 'A Hawaiian shirt', 'A tuxedo t-shirt', 'A pair of Crocs', 'A pair of light-up sneakers', 'A weighted vest', 'A tinfoil hat', 'A propeller hat', 'A foam cowboy hat', 'A Viking helmet', 'A medieval broadsword', 'A nunchuck', 'A throwing star', 'A slingshot', 'A potato cannon', 'A leaf blower', 'A pressure washer', 'A chainsaw', 'A weed whacker', 'A hedge trimmer', 'A wheelbarrow', 'A pitchfork', 'A post-hole digger', 'A bag of concrete', 'A roll of duct tape', 'A zip tie', 'A padlock', 'A safe', 'A lockbox', 'A treasure chest', 'A piñata', 'A confetti cannon', 'A party horn', 'A vuvuzela', 'A cowbell'];
+            for (var mobi = 0; mobi < MORE_OBJECT_WHITE_RAW.length; mobi++) {
+                WHITE_CARDS.push({
+                    id: wId++,
+                    text: MORE_OBJECT_WHITE_RAW[mobi],
+                    isDialogue: false,
+                    isObject: true,
+                    edition: "OBJECT ESSENTIALS"
+                });
+            }
+
             // 17 Expansion Packs + ★ My Favorites
             var EXPANSION_PACKS = [
                 { id: "favorites", name: "★ My Favorites", desc: "Your starred Setup & Response cards saved from gameplay or Directory.", bRange: [0, 0], wRange: [0, 0], dRange: [0, 0] },
                 { id: "dirty18", name: "🔞 DIRTY / NSFW PACK (18+)", desc: "EXPLICIT SEXUAL & ADULT FILTH • Kinks, bedroom disasters, toys & uncensored NSFW cards.", bRange: [451, 480], wRange: [2001, 2120], dRange: [0, 0] },
-                { id: "ed01", name: "Everyday Chaos", desc: "EDITION #01 • Pure spoken dialogue quotes, screaming outbursts & confessions.", bRange: [1, 28], wRange: [1151, 1450], dRange: [1151, 1450] },
-                { id: "ed02", name: "Internet Brainrot", desc: "EDITION #02 • 3 AM impulse buys, bar tabs, walks of shame & regret.", bRange: [29, 56], wRange: [1, 80], dRange: [1151, 1190] },
-                { id: "ed03", name: "Late Night Regrets", desc: "EDITION #03 • Autopsies, open-casket disasters, wills & grim humor.", bRange: [57, 84], wRange: [81, 160], dRange: [1201, 1240] },
-                { id: "ed04", name: "Workplace Meltdown", desc: "EDITION #04 • Dumpster raccoons, angry geese, Mothman & Bigfoot.", bRange: [85, 112], wRange: [161, 240], dRange: [1241, 1280] },
-                { id: "ed05", name: "Awkward Family Dinner", desc: "EDITION #05 • Waffle House brawls, gators & trailer park legends.", bRange: [113, 140], wRange: [241, 320], dRange: [1281, 1320] },
-                { id: "ed06", name: "Florida Man Headlines", desc: "EDITION #06 • Zoom disasters, Reply-All apocalypses & quiet quitting.", bRange: [141, 168], wRange: [321, 400], dRange: [1321, 1360] },
-                { id: "ed07", name: "Bad Life Advice", desc: "EDITION #07 • Public restroom emergencies & digestive betrayal.", bRange: [169, 196], wRange: [401, 480], dRange: [1361, 1400] },
-                { id: "ed08", name: "Petty Revenge", desc: "EDITION #08 • App nightmares, safe words, weddings & awkward mornings.", bRange: [197, 224], wRange: [481, 560], dRange: [1401, 1440] },
-                { id: "ed09", name: "Unhinged Confessions", desc: "EDITION #09 • Rogue AI, Area 51 vaults, fake birds & dark web.", bRange: [225, 252], wRange: [561, 640], dRange: [1441, 1480] },
-                { id: "ed10", name: "Party Foul", desc: "EDITION #10 • HOA fines, Thanksgiving arguments & toddler disasters.", bRange: [253, 280], wRange: [641, 720], dRange: [1481, 1520] },
-                { id: "ed11", name: "Existential Dread", desc: "EDITION #11 • Overdrawn accounts, pawn shops & sketchy side hustles.", bRange: [281, 308], wRange: [721, 800], dRange: [1521, 1560] },
-                { id: "ed12", name: "Weird Flexes", desc: "EDITION #12 • WebMD panic, discount surgery & colonoscopies.", bRange: [309, 336], wRange: [801, 880], dRange: [1561, 1600] },
-                { id: "ed13", name: "Suspiciously Specific", desc: "EDITION #13 • Diverted flights, motel blacklights & porta-potties.", bRange: [337, 364], wRange: [881, 960], dRange: [1601, 1640] },
-                { id: "ed14", name: "Cursed Group Chat", desc: "EDITION #14 • Haunted thrift finds, attic safes & cursed VHS tapes.", bRange: [365, 392], wRange: [961, 1050], dRange: [1641, 1690] },
-                { id: "ed15", name: "Retail & Service Hell", desc: "EDITION #15 • Everyday chores & grocery runs colliding with filth.", bRange: [393, 420], wRange: [1051, 1150], dRange: [1691, 1740] },
-                { id: "ed16", name: "Total Meltdown", desc: "EDITION #16 • Celebs, infamous locations & Pick 2 / Pick 3 combos.", bRange: [421, 450], wRange: [1801, 2000], dRange: [1741, 1800] }
+                { id: "ed01", name: "Everyday Chaos", desc: "Pure spoken dialogue quotes, screaming outbursts & confessions.", bRange: [1, 28], wRange: [1151, 1450], dRange: [1151, 1450] },
+                { id: "ed02", name: "Internet Brainrot", desc: "3 AM impulse buys, bar tabs, walks of shame & regret.", bRange: [29, 56], wRange: [1, 80], dRange: [1151, 1190] },
+                { id: "ed03", name: "Late Night Regrets", desc: "Autopsies, open-casket disasters, wills & grim humor.", bRange: [57, 84], wRange: [81, 160], dRange: [1201, 1240] },
+                { id: "ed04", name: "Workplace Meltdown", desc: "Dumpster raccoons, angry geese, Mothman & Bigfoot.", bRange: [85, 112], wRange: [161, 240], dRange: [1241, 1280] },
+                { id: "ed05", name: "Awkward Family Dinner", desc: "Waffle House brawls, gators & trailer park legends.", bRange: [113, 140], wRange: [241, 320], dRange: [1281, 1320] },
+                { id: "ed06", name: "Florida Man Headlines", desc: "Zoom disasters, Reply-All apocalypses & quiet quitting.", bRange: [141, 168], wRange: [321, 400], dRange: [1321, 1360] },
+                { id: "ed07", name: "Bad Life Advice", desc: "Public restroom emergencies & digestive betrayal.", bRange: [169, 196], wRange: [401, 480], dRange: [1361, 1400] },
+                { id: "ed08", name: "Petty Revenge", desc: "App nightmares, safe words, weddings & awkward mornings.", bRange: [197, 224], wRange: [481, 560], dRange: [1401, 1440] },
+                { id: "ed09", name: "Unhinged Confessions", desc: "Rogue AI, Area 51 vaults, fake birds & dark web.", bRange: [225, 252], wRange: [561, 640], dRange: [1441, 1480] },
+                { id: "ed10", name: "Party Foul", desc: "HOA fines, Thanksgiving arguments & toddler disasters.", bRange: [253, 280], wRange: [641, 720], dRange: [1481, 1520] },
+                { id: "ed11", name: "Existential Dread", desc: "Overdrawn accounts, pawn shops & sketchy side hustles.", bRange: [281, 308], wRange: [721, 800], dRange: [1521, 1560] },
+                { id: "ed12", name: "Weird Flexes", desc: "WebMD panic, discount surgery & colonoscopies.", bRange: [309, 336], wRange: [801, 880], dRange: [1561, 1600] },
+                { id: "ed13", name: "Suspiciously Specific", desc: "Diverted flights, motel blacklights & porta-potties.", bRange: [337, 364], wRange: [881, 960], dRange: [1601, 1640] },
+                { id: "ed14", name: "Cursed Group Chat", desc: "Haunted thrift finds, attic safes & cursed VHS tapes.", bRange: [365, 392], wRange: [961, 1050], dRange: [1641, 1690] },
+                { id: "ed15", name: "Retail & Service Hell", desc: "Everyday chores & grocery runs colliding with filth.", bRange: [393, 420], wRange: [1051, 1150], dRange: [1691, 1740] },
+                { id: "ed16", name: "Total Meltdown", desc: "Celebs, infamous locations & Pick 2 / Pick 3 combos.", bRange: [421, 450], wRange: [1801, 2000], dRange: [1741, 1800] }
             ];
+
+
+            function getPackNameForCard(card, isBlack) {
+                if (!card) return "Everyday Chaos";
+                if (card.packName) return card.packName;
+                var cid = Number(card.id) || 0;
+                for (var i = 0; i < EXPANSION_PACKS.length; i++) {
+                    var pk = EXPANSION_PACKS[i];
+                    if (pk.id === "favorites") continue;
+                    if (isBlack) {
+                        if (pk.bRange && cid >= pk.bRange[0] && cid <= pk.bRange[1]) return pk.name;
+                    } else {
+                        if (pk.wRange && cid >= pk.wRange[0] && cid <= pk.wRange[1]) return pk.name;
+                        if (pk.dRange && pk.dRange[0] > 0 && cid >= pk.dRange[0] && cid <= pk.dRange[1]) return pk.name;
+                    }
+                }
+                if (card.isObject) return "Object Essentials";
+                if (card.isDialogue) return "Everyday Chaos";
+                return "Total Meltdown";
+            }
+
+            for (var bpi = 0; bpi < BLACK_CARDS.length; bpi++) {
+                BLACK_CARDS[bpi].packName = getPackNameForCard(BLACK_CARDS[bpi], true);
+            }
+            for (var wpi = 0; wpi < WHITE_CARDS.length; wpi++) {
+                WHITE_CARDS[wpi].packName = getPackNameForCard(WHITE_CARDS[wpi], false);
+            }
 
             // =========================================================================
             // 4. STATE, OPTIONAL METERED RELAY KEY & 6 CHAOS MODIFIERS
@@ -3744,7 +3863,7 @@
                 }
                 var currentList = Object.keys(map).map(function (k) { return map[k]; });
                 var objectCount = currentList.filter(function (c) { return c.isObject; }).length;
-                var targetObjects = Math.max(22, Math.ceil(currentList.length * 0.25));
+                var targetObjects = Math.max(35, Math.ceil(currentList.length * 0.35));
                 if (objectCount < targetObjects) {
                     var allObjects = shuffle(WHITE_CARDS.filter(function (c) { return c.isObject && !map[c.id]; }));
                     var needObj = targetObjects - objectCount;
@@ -3808,6 +3927,11 @@
                 if (whiteList.length === 0) whiteList = WHITE_CARDS.slice(0, 80);
                 whiteList = blendGuaranteedObjectsAndDialogue(whiteList, selectedPacks);
 
+                if (names.length === 1) {
+                    var singlePackLabel = names[0];
+                    blackList = blackList.map(function (bc) { return Object.assign({}, bc, { packName: singlePackLabel }); });
+                    whiteList = whiteList.map(function (wc) { return Object.assign({}, wc, { packName: singlePackLabel }); });
+                }
                 return {
                     black: blackList,
                     white: whiteList,
@@ -3883,7 +4007,7 @@
                     label = p.label;
                 } else if (mode === "custom") {
                     var bCnt = Math.max(15, Math.min(480, Number(customBlackCount) || 40));
-                    var wCnt = Math.min(2280, Math.max(80, bCnt * 4));
+                    var wCnt = Math.min(2440, Math.max(80, bCnt * 4));
                     var uniqueB = shuffle(dedupeCardsUniqueText(BLACK_CARDS)).slice(0, bCnt);
                     var uniqueWAll = dedupeCardsUniqueText(WHITE_CARDS);
                     var objPart = shuffle(uniqueWAll.filter(function (c) { return c.isObject; })).slice(0, Math.ceil(wCnt * 0.25));
@@ -3895,7 +4019,7 @@
                 } else {
                     rawBlack = BLACK_CARDS;
                     rawWhite = WHITE_CARDS;
-                    label = "The Total Shit Show (All 2,760 Cards)";
+                    label = "The Total Shit Show (All 2,920 Cards)";
                 }
 
                 var uniqueBlack = dedupeCardsUniqueText(rawBlack);
@@ -5385,7 +5509,7 @@
                 if (badge) {
                     badge.textContent = ((activeViewId === "viewLobby" || activeViewId === "viewMpGame") && app.mp.roomCode)
                         ? formatDisplayRoomCode(app.mp.roomCode)
-                        : "2,760 CARDS";
+                        : "2,920 CARDS";
                 }
                 syncBrandWatermark();
             }
@@ -5468,7 +5592,7 @@
                     } else if (mode === "custom") {
                         var bCnt = Math.max(15, Math.min(480, Number(app.solo.customBlackCount) || 40));
                         document.getElementById("rangeSoloCustomSize").value = String(bCnt);
-                        document.getElementById("soloCustomCountLabel").textContent = bCnt + " Setup + " + Math.min(2280, bCnt * 4) + " Response";
+                        document.getElementById("soloCustomCountLabel").textContent = bCnt + " Setup + " + Math.min(2440, bCnt * 4) + " Response";
                     }
                 }
             }
@@ -5534,14 +5658,14 @@
                         "Selected: " + poolInfo.black.length + " Setup / " + poolInfo.white.length + " Response Cards (" + poolInfo.label + ")";
                 } else if (mode === "custom") {
                     var bCnt = Math.max(15, Math.min(480, Number(r.settings.customBlackCount) || 40));
-                    var wCnt = Math.min(2280, bCnt * 4);
+                    var wCnt = Math.min(2440, bCnt * 4);
                     var rng = document.getElementById("rangeLobbyCustomSize");
                     rng.value = String(bCnt);
                     rng.disabled = !isHost;
                     document.getElementById("lobbyCustomCountLabel").textContent = bCnt + " Setup + " + wCnt + " Response";
                     document.getElementById("lobbyActiveDeckSummary").textContent = "Selected: " + bCnt + " Setup / " + wCnt + " Response Cards";
                 } else {
-                    document.getElementById("lobbyActiveDeckSummary").textContent = "Selected: 480 Setup / 2,280 Response Cards (THE TOTAL SHIT SHOW)";
+                    document.getElementById("lobbyActiveDeckSummary").textContent = "Selected: 480 Setup / 2,440 Response Cards (THE TOTAL SHIT SHOW)";
                 }
             }
 
@@ -5617,7 +5741,7 @@
                 var reqPick = getEffectiveRequiredPick(r);
                 document.getElementById("mpBlackCardIdBadge").textContent = "SETUP #" + bCard.id;
                 document.getElementById("mpBlackPickBadge").textContent = reqPick > 1 ? ("PICK " + reqPick) : "PICK 1";
-                document.getElementById("mpBlackSubFooter").textContent = brand + " • " + (bCard.edition || "EDITION #01");
+                document.getElementById("mpBlackSubFooter").textContent = brand + " • " + getPackNameForCard(bCard, true);
 
                 var bFavBtn = document.getElementById("btnMpBlackFav");
                 var bIsFav = app.favBlack.has(bCard.id);
@@ -5713,7 +5837,7 @@
                                 '<div style="font-size:14px;font-weight:800;line-height:1.35;margin:10px 0;">' + escapeHTML(wc.text) + '</div>' +
                                 '<div style="display:flex;align-items:center;justify-content:space-between;font-size:9px;font-weight:900;opacity:0.65;">' +
                                 '<span>' + brand + '</span>' +
-                                '<span>' + (wc.edition || 'EDITION #01') + '</span>' +
+                                '<span>' + escapeHTML(getPackNameForCard(wc, false)) + '</span>' +
                                 '</div>' +
                                 '</div>';
                         }
@@ -5752,7 +5876,7 @@
                             '<div>' + cardsText + '</div>' +
                             '<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:9px;font-weight:900;opacity:0.65;">' +
                             '<span>' + brand + '</span>' +
-                            '<span>' + ((sub.cards && sub.cards[0] && sub.cards[0].edition) || 'EDITION #01') + '</span>' +
+                            '<span>' + escapeHTML(getPackNameForCard(sub.cards && sub.cards[0], false)) + '</span>' +
                             '</div>' +
                             '</div>';
                     }
@@ -5836,7 +5960,7 @@
 
                 document.getElementById("soloBlackIdBadge").textContent = "SETUP #" + bCard.id;
                 document.getElementById("soloBlackPickBadge").textContent = "PICK " + reqPick;
-                document.getElementById("soloBlackSubFooter").textContent = brand + " • " + (bCard.edition || "EDITION #01");
+                document.getElementById("soloBlackSubFooter").textContent = brand + " • " + getPackNameForCard(bCard, true);
 
                 var bFav = app.favBlack.has(bCard.id);
                 var bFavBtn = document.getElementById("btnSoloBlackFav");
@@ -5902,7 +6026,7 @@
                             '<div style="font-size:14px;font-weight:800;line-height:1.35;margin:10px 0;">' + escapeHTML(wc.text) + '</div>' +
                             '<div style="display:flex;align-items:center;justify-content:space-between;font-size:9px;font-weight:900;opacity:0.65;">' +
                             '<span>' + brand + '</span>' +
-                            '<span>' + (wc.edition || 'EDITION #01') + '</span>' +
+                            '<span>' + escapeHTML(getPackNameForCard(wc, false)) + '</span>' +
                             '</div>' +
                             '</div>';
                     }
@@ -5932,7 +6056,7 @@
                             '<div>' + cardsText + '</div>' +
                             '<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:9px;font-weight:900;opacity:0.65;">' +
                             '<span>' + brand + '</span>' +
-                            '<span>' + ((sub.cards && sub.cards[0] && sub.cards[0].edition) || 'EDITION #01') + '</span>' +
+                            '<span>' + escapeHTML(getPackNameForCard(sub.cards && sub.cards[0], false)) + '</span>' +
                             '</div>' +
                             '</div>';
                     }
@@ -5966,11 +6090,11 @@
                 }
                 if (app.bigCardContext === "solo_judge" && app.solo.match) {
                     return (app.solo.match.submissions || []).map(function (sub, idx) {
-                        var primary = (sub.cards && sub.cards[0]) || { id: 0, text: "", edition: "EDITION #01" };
+                        var primary = (sub.cards && sub.cards[0]) || { id: 0, text: "", packName: "Everyday Chaos" };
                         return {
                             id: primary.id,
                             text: (sub.cards || []).map(function (c) { return c.text; }).join(" + "),
-                            edition: primary.edition || "EDITION #01",
+                            packName: getPackNameForCard(primary, false),
                             cards: sub.cards || [],
                             subIndex: idx
                         };
@@ -5978,11 +6102,11 @@
                 }
                 if (app.bigCardContext === "mp_judge" && app.mp.room) {
                     return (app.mp.room.submissions || []).map(function (sub, idx) {
-                        var primary = (sub.cards && sub.cards[0]) || { id: 0, text: "", edition: "EDITION #01" };
+                        var primary = (sub.cards && sub.cards[0]) || { id: 0, text: "", packName: "Everyday Chaos" };
                         return {
                             id: primary.id,
                             text: (sub.cards || []).map(function (c) { return c.text; }).join(" + "),
-                            edition: primary.edition || "EDITION #01",
+                            packName: getPackNameForCard(primary, false),
                             cards: sub.cards || [],
                             subIndex: idx
                         };
@@ -6015,7 +6139,7 @@
                     : ("RESPONSE #" + item.id + (item.isDialogue ? " • QUOTE" : ""));
                 document.getElementById("bigCardSetupBrand").textContent = brand;
                 document.getElementById("bigCardRespBrand").textContent = brand;
-                document.getElementById("bigCardEditionTag").innerHTML = (item.edition || "EDITION #01") + " &bull; &larr; Swipe &rarr;";
+                document.getElementById("bigCardEditionTag").innerHTML = escapeHTML(item.packName || getPackNameForCard(item, false)) + " &bull; &larr; Swipe &rarr;";
 
                 var isFav = app.favWhite.has(item.id);
                 var favBtn = document.getElementById("btnBigCardFav");
@@ -6031,7 +6155,7 @@
                     : getEffectiveRequiredPick(app.mp.room);
 
                 document.getElementById("bigCardSetupPickPill").textContent = "PICK " + req;
-                document.getElementById("bigCardSetupEdition").textContent = (bCard && bCard.edition) || "EDITION #01";
+                document.getElementById("bigCardSetupEdition").textContent = getPackNameForCard(bCard, true);
 
                 var fillCards = [];
                 if (isJudgeCtx) {
@@ -6196,7 +6320,7 @@
                             '<div style="font-size:13.5px;font-weight:800;margin:8px 0;">' + escapeHTML(item.card.text) + '</div>' +
                             '<div style="display:flex;justify-content:space-between;font-size:9px;font-weight:900;opacity:0.65;">' +
                             '<span>' + brand + '</span>' +
-                            '<span>' + (item.card.edition || 'EDITION #01') + '</span>' +
+                            '<span>' + escapeHTML(getPackNameForCard(item.card, item.type === 'black')) + '</span>' +
                             '</div>' +
                             '</div>';
                     } else {
@@ -6209,7 +6333,7 @@
                             '<div style="font-size:13.5px;font-weight:800;margin:8px 0;">' + escapeHTML(item.card.text) + '</div>' +
                             '<div style="display:flex;justify-content:space-between;font-size:9px;font-weight:900;opacity:0.65;">' +
                             '<span>' + brand + '</span>' +
-                            '<span>' + (item.card.edition || 'EDITION #01') + '</span>' +
+                            '<span>' + escapeHTML(getPackNameForCard(item.card, item.type === 'black')) + '</span>' +
                             '</div>' +
                             '</div>';
                     }
