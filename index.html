@@ -1726,6 +1726,13 @@
                 <p style="margin:0;">
                     Your nickname, active room snapshot, player scores, hands, card skin, and starred favorites are saved automatically in your browser so you can resume anytime.
                 </p>
+                <div style="padding:11px 13px;border-radius:12px;background:#181c28;border:1px solid var(--border-subtle);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+                    <div>
+                        <strong style="color:#ffffff;font-size:12.5px;">&#128451; No-Repeat Background Discard Pile</strong>
+                        <div id="bgDiscardStatsLabel" style="font-size:11.5px;color:var(--accent-emerald);margin-top:2px;">Background Discard Pile: 0 Setup &amp; 0 Response cards retired from repeating.</div>
+                    </div>
+                    <button type="button" data-action="resetBgDiscardPile" class="btn-secondary" style="padding:7px 11px;font-size:11.5px;">Reset History</button>
+                </div>
             </div>
         </div>
     </div>
@@ -2913,7 +2920,9 @@
                 METERED_KEY: "tss_metered_key_v6",
                 FORCE_RELAY: "tss_force_relay_v6",
                 MP_HOST_SNAP: "tss_mp_host_snap_v6",
-                MP_CLIENT_SNAP: "tss_mp_client_snap_v6"
+                MP_CLIENT_SNAP: "tss_mp_client_snap_v6",
+                USED_BLACK: "tss_bg_discard_black_v1",
+                USED_WHITE: "tss_bg_discard_white_v1"
             };
 
             var DEFAULT_METERED_KEY = "cb2c3ae09ac47a149880febcc3b4568e533b";
@@ -3014,6 +3023,8 @@
                 wakeLock: null,
                 favBlack: new Set(),
                 favWhite: new Set(),
+                bgDiscardBlack: new Set(),
+                bgDiscardWhite: new Set(),
                 meteredKey: "",
                 forceRelay: false,
                 cachedIceServers: null,
@@ -3781,38 +3792,160 @@
                 };
             }
 
+            function normalizeCardTextKey(cardOrText) {
+                var raw = (cardOrText && typeof cardOrText === "object") ? cardOrText.text : cardOrText;
+                return String(raw || "").trim().toLowerCase();
+            }
+
+            function persistBackgroundDiscardPiles() {
+                try {
+                    var bArr = Array.from(app.bgDiscardBlack);
+                    var wArr = Array.from(app.bgDiscardWhite);
+                    if (bArr.length > 2000) bArr = bArr.slice(bArr.length - 2000);
+                    if (wArr.length > 6000) wArr = wArr.slice(wArr.length - 6000);
+                    safeSetLS(LS_KEYS.USED_BLACK, JSON.stringify(bArr));
+                    safeSetLS(LS_KEYS.USED_WHITE, JSON.stringify(wArr));
+                } catch (e) {}
+                var statEl = document.getElementById("bgDiscardStatsLabel");
+                if (statEl) {
+                    statEl.textContent = "Background Discard Pile: " + app.bgDiscardBlack.size + " Setup & " + app.bgDiscardWhite.size + " Response cards retired from repeating.";
+                }
+            }
+
+            function recordCardInBackgroundDiscard(card, isBlack) {
+                if (!card) return;
+                var key = normalizeCardTextKey(card);
+                if (!key) return;
+                if (isBlack) {
+                    app.bgDiscardBlack.add(key);
+                } else {
+                    app.bgDiscardWhite.add(key);
+                }
+                persistBackgroundDiscardPiles();
+            }
+
+            function dedupeCardsUniqueText(cardsList) {
+                var seen = new Set();
+                var out = [];
+                for (var i = 0; i < (cardsList || []).length; i++) {
+                    var c = cardsList[i];
+                    if (!c) continue;
+                    var key = normalizeCardTextKey(c);
+                    if (!key || seen.has(key)) continue;
+                    seen.add(key);
+                    out.push(c);
+                }
+                return out;
+            }
+
+            function filterOutDiscardedCards(cardsList, isBlack, sessionDiscardList) {
+                var bgSet = isBlack ? app.bgDiscardBlack : app.bgDiscardWhite;
+                var sessionKeys = new Set();
+                for (var s = 0; s < (sessionDiscardList || []).length; s++) {
+                    var sk = normalizeCardTextKey(sessionDiscardList[s]);
+                    if (sk) sessionKeys.add(sk);
+                }
+                return (cardsList || []).filter(function (c) {
+                    var k = normalizeCardTextKey(c);
+                    return k && !bgSet.has(k) && !sessionKeys.has(k);
+                });
+            }
+
             function buildMatchDeck(mode, packIds, customBlackCount) {
+                var rawBlack, rawWhite, label;
                 if (mode === "packs") {
                     var p = getPoolForPacks(packIds);
-                    return { black: shuffle(p.black), white: shuffle(p.white), label: p.label };
-                }
-                if (mode === "custom") {
+                    rawBlack = p.black;
+                    rawWhite = p.white;
+                    label = p.label;
+                } else if (mode === "custom") {
                     var bCnt = Math.max(15, Math.min(480, Number(customBlackCount) || 40));
                     var wCnt = Math.min(2120, bCnt * 4);
-                    return {
-                        black: shuffle(BLACK_CARDS).slice(0, bCnt),
-                        white: shuffle(WHITE_CARDS).slice(0, wCnt),
-                        label: "Custom Deck (" + bCnt + " Setup / " + wCnt + " Response)"
-                    };
+                    rawBlack = shuffle(dedupeCardsUniqueText(BLACK_CARDS)).slice(0, bCnt);
+                    rawWhite = shuffle(dedupeCardsUniqueText(WHITE_CARDS)).slice(0, wCnt);
+                    label = "Custom Deck (" + bCnt + " Setup / " + wCnt + " Response)";
+                } else {
+                    rawBlack = BLACK_CARDS;
+                    rawWhite = WHITE_CARDS;
+                    label = "The Total Shit Show (All 2,600 Cards)";
                 }
+
+                var uniqueBlack = dedupeCardsUniqueText(rawBlack);
+                var uniqueWhite = dedupeCardsUniqueText(rawWhite);
+
+                var freshBlack = filterOutDiscardedCards(uniqueBlack, true, []);
+                if (freshBlack.length < 5) {
+                    // Only recycle background discard pile when virtually all unique Setup cards have been seen
+                    uniqueBlack.forEach(function (c) { app.bgDiscardBlack.delete(normalizeCardTextKey(c)); });
+                    persistBackgroundDiscardPiles();
+                    freshBlack = uniqueBlack.slice();
+                }
+
+                var freshWhite = filterOutDiscardedCards(uniqueWhite, false, []);
+                if (freshWhite.length < 40) {
+                    // Only recycle background discard pile when virtually all unique Response cards have been seen
+                    uniqueWhite.forEach(function (c) { app.bgDiscardWhite.delete(normalizeCardTextKey(c)); });
+                    persistBackgroundDiscardPiles();
+                    freshWhite = uniqueWhite.slice();
+                }
+
                 return {
-                    black: shuffle(BLACK_CARDS),
-                    white: shuffle(WHITE_CARDS),
-                    label: "The Total Shit Show (All 2,600 Cards)"
+                    black: shuffle(freshBlack),
+                    white: shuffle(freshWhite),
+                    label: label
                 };
             }
 
             function drawFromPile(drawPile, discardPile, fallbackAll) {
-                if (!drawPile || drawPile.length === 0) {
-                    if (discardPile && discardPile.length > 0) {
-                        var refilled = shuffle(discardPile.splice(0, discardPile.length));
-                        for (var i = 0; i < refilled.length; i++) drawPile.push(refilled[i]);
-                    } else {
-                        var fresh = shuffle(fallbackAll);
-                        for (var j = 0; j < fresh.length; j++) drawPile.push(fresh[j]);
+                var isBlack = (fallbackAll === BLACK_CARDS);
+                var bgSet = isBlack ? app.bgDiscardBlack : app.bgDiscardWhite;
+
+                // Skip any card in drawPile that was already placed in the background discard pile
+                while (drawPile && drawPile.length > 0) {
+                    var candidate = drawPile.shift();
+                    var cKey = normalizeCardTextKey(candidate);
+                    if (cKey && !bgSet.has(cKey)) {
+                        bgSet.add(cKey);
+                        if (discardPile && !discardPile.some(function (d) { return normalizeCardTextKey(d) === cKey; })) {
+                            discardPile.push(candidate);
+                        }
+                        persistBackgroundDiscardPiles();
+                        return candidate;
                     }
                 }
-                return drawPile.shift();
+
+                // Draw pile is empty: refill ONLY from unseen unique cards first, before ever recycling discardPile
+                var uniquePool = dedupeCardsUniqueText(fallbackAll);
+                var unseenPool = uniquePool.filter(function (c) {
+                    var k = normalizeCardTextKey(c);
+                    return k && !bgSet.has(k);
+                });
+
+                if (unseenPool.length > 0) {
+                    var freshBatch = shuffle(unseenPool);
+                    for (var i = 0; i < freshBatch.length; i++) {
+                        drawPile.push(freshBatch[i]);
+                    }
+                } else {
+                    // Every single unique card in the entire pool has been played — clear background discard and reshuffle cleanly
+                    uniquePool.forEach(function (c) { bgSet.delete(normalizeCardTextKey(c)); });
+                    if (discardPile) discardPile.splice(0, discardPile.length);
+                    var recycledBatch = shuffle(uniquePool);
+                    for (var j = 0; j < recycledBatch.length; j++) {
+                        drawPile.push(recycledBatch[j]);
+                    }
+                }
+
+                var nextCard = drawPile.shift();
+                if (nextCard) {
+                    var nKey = normalizeCardTextKey(nextCard);
+                    if (nKey) bgSet.add(nKey);
+                    if (discardPile && !discardPile.some(function (d) { return normalizeCardTextKey(d) === nKey; })) {
+                        discardPile.push(nextCard);
+                    }
+                    persistBackgroundDiscardPiles();
+                }
+                return nextCard;
             }
 
             // =========================================================================
@@ -6036,7 +6169,15 @@
                         break;
 
                     case "openCloudModal":
+                        persistBackgroundDiscardPiles();
                         document.getElementById("cloudModal").classList.remove("hidden");
+                        break;
+
+                    case "resetBgDiscardPile":
+                        app.bgDiscardBlack.clear();
+                        app.bgDiscardWhite.clear();
+                        persistBackgroundDiscardPiles();
+                        showToast("Background discard pile cleared — full deck unlocked!");
                         break;
 
                     case "openNetworkModal": {
@@ -6514,6 +6655,7 @@
                             if (app.favWhite.has(curCard.id)) app.favWhite.delete(curCard.id);
                             else app.favWhite.add(curCard.id);
                             persistFavorites();
+                persistBackgroundDiscardPiles();
                             renderBigCardModal();
                         }
                         break;
@@ -6793,6 +6935,10 @@
                     if (fbRaw) app.favBlack = new Set(JSON.parse(fbRaw));
                     var fwRaw = safeGetLS(LS_KEYS.FAV_WHITE);
                     if (fwRaw) app.favWhite = new Set(JSON.parse(fwRaw));
+                    var uBRaw = safeGetLS(LS_KEYS.USED_BLACK);
+                    if (uBRaw) app.bgDiscardBlack = new Set(JSON.parse(uBRaw));
+                    var uWRaw = safeGetLS(LS_KEYS.USED_WHITE);
+                    if (uWRaw) app.bgDiscardWhite = new Set(JSON.parse(uWRaw));
                 } catch (e) {
                     applyCardSkin("classic");
                 }
